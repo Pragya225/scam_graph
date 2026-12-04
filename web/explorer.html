@@ -3,34 +3,46 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ScamGraph Explorer</title>
+    <title>ScamGraph</title>
     <style>
       :root {
-        --bg: #f6f7f9;
+        --bg: #f2f4f8;
         --panel: #ffffff;
-        --text: #1c2430;
-        --muted: #5d6b7c;
-        --border: #d9dee5;
-        --accent: #2b59d9;
-        --seed: #2b59d9;
-        --linked: #1f9d6b;
-        --observed: #8d99a8;
-        --weak: #e08a1e;
-        --blocked: #c64545;
+        --text: #0f172a;
+        --muted: #64748b;
+        --border: #e2e8f0;
+        --accent: #3b5bdb;
+        --accent-soft: #e8edff;
+        --seed: #3b5bdb;
+        --linked: #12a26e;
+        --observed: #94a3b8;
+        --weak: #f08c00;
+        --blocked: #e03131;
+        --edge: #8a97ab;
+        --grid: #dde3ec;
+        --top: #0f172a;
+        --shadow:
+          0 1px 2px rgba(15, 23, 42, 0.06), 0 6px 18px rgba(15, 23, 42, 0.05);
       }
       @media (prefers-color-scheme: dark) {
         :root {
-          --bg: #12161c;
-          --panel: #1b212a;
-          --text: #e6eaf0;
-          --muted: #9aa7b7;
-          --border: #2e3744;
-          --accent: #6b8cff;
-          --seed: #6b8cff;
-          --linked: #3cc790;
-          --observed: #7d8a9a;
-          --weak: #f0a33c;
-          --blocked: #ee6b6b;
+          --bg: #0b1020;
+          --panel: #131a2b;
+          --text: #e6ebf5;
+          --muted: #8d9ab0;
+          --border: #243049;
+          --accent: #7c97ff;
+          --accent-soft: #1e2a52;
+          --seed: #7c97ff;
+          --linked: #3ddc97;
+          --observed: #7d8aa0;
+          --weak: #ffa94d;
+          --blocked: #ff6b6b;
+          --edge: #5b6b85;
+          --grid: #1b2640;
+          --top: #0a0f1c;
+          --shadow:
+            0 1px 2px rgba(0, 0, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.25);
         }
       }
       * {
@@ -43,53 +55,178 @@
       }
       body {
         font:
-          14px/1.45 system-ui,
+          14px/1.5 system-ui,
           -apple-system,
           "Segoe UI",
+          Roboto,
           sans-serif;
         background: var(--bg);
         color: var(--text);
         display: flex;
         flex-direction: column;
-      }
-      header {
-        padding: 10px 14px;
-        background: var(--panel);
-        border-bottom: 1px solid var(--border);
-      }
-      h1 {
-        font-size: 16px;
-        margin: 0 0 8px;
-      }
-      form {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-      }
-      input[type="text"] {
-        flex: 1 1 320px;
-        padding: 8px 10px;
-        font-size: 14px;
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        background: var(--bg);
-        color: var(--text);
+        -webkit-font-smoothing: antialiased;
       }
       button {
-        padding: 8px 14px;
+        font: inherit;
+        padding: 9px 16px;
         border: 1px solid var(--accent);
-        border-radius: 6px;
+        border-radius: 8px;
         background: var(--accent);
         color: #fff;
-        font-size: 14px;
+        font-weight: 550;
         cursor: pointer;
+        transition:
+          filter 0.12s,
+          background 0.12s;
+      }
+      button:hover {
+        filter: brightness(1.08);
       }
       button.ghost {
         background: transparent;
         color: var(--accent);
       }
+      button.ghost:hover {
+        background: var(--accent-soft);
+        filter: none;
+      }
+      .muted {
+        color: var(--muted);
+      }
+
+      /* top bar */
+      header.top {
+        background: var(--top);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        padding: 10px 20px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand .logo {
+        width: 30px;
+        height: 30px;
+        flex: none;
+      }
+      .brand .name {
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+        line-height: 1.1;
+      }
+      .brand .tag {
+        font-size: 12px;
+        color: #94a3b8;
+      }
+      nav#tabs {
+        display: flex;
+        gap: 4px;
+        margin-left: 8px;
+        flex-wrap: wrap;
+      }
+      .tab {
+        background: transparent;
+        color: #cbd5e1;
+        border: 1px solid transparent;
+        padding: 7px 14px 7px 8px;
+        border-radius: 999px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .tab:hover {
+        background: rgba(255, 255, 255, 0.08);
+        filter: none;
+      }
+      .tab.on {
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.22);
+      }
+      .tab .step {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.14);
+        font-size: 11px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .tab.on .step {
+        background: #fff;
+        color: #0f172a;
+      }
+      .top .note {
+        margin-left: auto;
+        font-size: 12px;
+        color: #94a3b8;
+      }
+
+      /* panes */
+      .pane {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+      .pane[hidden] {
+        display: none;
+      }
+      .toolbar {
+        padding: 14px 20px 12px;
+        background: var(--panel);
+        border-bottom: 1px solid var(--border);
+      }
+      form {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .search {
+        flex: 1 1 360px;
+        position: relative;
+      }
+      .search svg {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 18px;
+        height: 18px;
+        color: var(--muted);
+      }
+      input[type="text"] {
+        width: 100%;
+        padding: 10px 12px 10px 38px;
+        font: inherit;
+        font-size: 15px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--bg);
+        color: var(--text);
+        outline: none;
+      }
+      input[type="text"]:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-soft);
+      }
+      button:focus-visible,
+      .btn:focus-visible,
+      select:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
       .chips {
-        margin-top: 8px;
+        margin-top: 10px;
         display: flex;
         gap: 6px;
         flex-wrap: wrap;
@@ -98,13 +235,22 @@
         font-size: 12px;
       }
       .chip {
-        padding: 3px 9px;
+        padding: 3px 11px;
         border: 1px solid var(--border);
         border-radius: 999px;
-        background: var(--bg);
+        background: var(--panel);
         color: var(--text);
         font-size: 12px;
+        font-weight: 500;
       }
+      button.chip:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: var(--accent-soft);
+        filter: none;
+      }
+
+      /* graph stage */
       main {
         flex: 1;
         display: flex;
@@ -114,6 +260,9 @@
         flex: 1;
         position: relative;
         min-width: 0;
+        background-color: var(--panel);
+        background-image: radial-gradient(var(--grid) 1.2px, transparent 1.2px);
+        background-size: 22px 22px;
       }
       svg {
         width: 100%;
@@ -124,57 +273,25 @@
       svg.panning {
         cursor: grabbing;
       }
-      aside {
-        width: 340px;
-        max-width: 42vw;
-        background: var(--panel);
-        border-left: 1px solid var(--border);
-        padding: 12px 14px;
-        overflow-y: auto;
-      }
-      aside h2 {
-        font-size: 14px;
-        margin: 0 0 6px;
-      }
-      .muted {
-        color: var(--muted);
-      }
-      .kv {
-        margin: 6px 0;
-      }
-      .kv b {
-        display: inline-block;
-        min-width: 82px;
-        color: var(--muted);
-        font-weight: 500;
-      }
-      pre {
-        white-space: pre-wrap;
-        word-break: break-word;
-        background: var(--bg);
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        padding: 8px;
-        font-size: 12px;
-        margin: 6px 0;
-      }
       .legend {
         position: absolute;
-        left: 10px;
-        bottom: 10px;
+        left: 14px;
+        bottom: 14px;
         background: var(--panel);
         border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 6px 10px;
+        border-radius: 10px;
+        padding: 8px 12px;
         font-size: 12px;
         display: flex;
-        gap: 12px;
+        gap: 14px;
         flex-wrap: wrap;
+        box-shadow: var(--shadow);
+        max-width: calc(100% - 90px);
       }
       .legend label {
         cursor: pointer;
         display: flex;
-        gap: 5px;
+        gap: 6px;
         align-items: center;
       }
       .dot {
@@ -183,23 +300,49 @@
         border-radius: 50%;
         display: inline-block;
       }
+      .zoom {
+        position: absolute;
+        right: 14px;
+        bottom: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .zoom button {
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        background: var(--panel);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        font-size: 16px;
+        font-weight: 500;
+      }
+      .zoom button:hover {
+        background: var(--accent-soft);
+        filter: none;
+      }
       #status {
         position: absolute;
-        top: 10px;
-        left: 10px;
-        right: 10px;
-        padding: 8px 12px;
-        border-radius: 8px;
+        top: 14px;
+        left: 14px;
+        right: 14px;
+        padding: 9px 14px;
+        border-radius: 10px;
         background: var(--panel);
         border: 1px solid var(--border);
         display: none;
+        box-shadow: var(--shadow);
+        z-index: 2;
       }
       #status.error {
         border-color: var(--blocked);
         color: var(--blocked);
       }
       .edge {
-        stroke: var(--muted);
+        stroke: var(--edge);
         fill: none;
       }
       .edge.weak {
@@ -213,94 +356,150 @@
         stroke-opacity: 1 !important;
       }
       .dim {
-        opacity: 0.12;
+        opacity: 0.1;
       }
       .node {
         cursor: pointer;
         stroke: var(--panel);
-        stroke-width: 1.5;
+        stroke-width: 1.8;
+        transition: opacity 0.15s;
       }
       .node.sel {
         stroke: var(--text);
-        stroke-width: 2.5;
+        stroke-width: 2.8;
       }
       .label {
-        font-size: 10px;
+        font-size: 10.5px;
         fill: var(--text);
         pointer-events: none;
+        font-weight: 500;
         paint-order: stroke;
-        stroke: var(--bg);
-        stroke-width: 3px;
+        stroke: var(--panel);
+        stroke-width: 3.5px;
       }
-      nav#tabs {
-        display: flex;
-        gap: 6px;
-        margin-top: 4px;
-        flex-wrap: wrap;
-      }
-      .tab {
-        background: transparent;
-        color: var(--text);
-        border: 1px solid var(--border);
-      }
-      .tab.on {
-        background: var(--accent);
-        color: #fff;
-        border-color: var(--accent);
-      }
-      .pane {
-        flex: 1;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-      }
-      .pane[hidden] {
-        display: none;
-      }
-      .toolbar {
-        padding: 8px 14px;
+
+      /* side panel */
+      aside {
+        width: 360px;
+        max-width: 42vw;
         background: var(--panel);
-        border-bottom: 1px solid var(--border);
+        border-left: 1px solid var(--border);
+        padding: 16px 18px;
+        overflow-y: auto;
       }
+      aside h2 {
+        font-size: 15px;
+        margin: 0 0 8px;
+        word-break: break-all;
+      }
+      aside h2.sec {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin: 18px 0 6px;
+        font-weight: 600;
+      }
+      .kv {
+        margin: 5px 0;
+        display: flex;
+        gap: 10px;
+      }
+      .kv b {
+        flex: 0 0 92px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .kv span {
+        word-break: break-word;
+      }
+      .role {
+        padding: 1px 9px;
+        border-radius: 999px;
+        font-size: 12px;
+        color: #fff;
+      }
+      .r-seed {
+        background: var(--seed);
+      }
+      .r-linked {
+        background: var(--linked);
+      }
+      .r-observed {
+        background: var(--observed);
+      }
+      .r-weak {
+        background: var(--weak);
+      }
+      pre {
+        white-space: pre-wrap;
+        word-break: break-word;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 12px;
+        margin: 6px 0;
+        line-height: 1.5;
+      }
+
+      /* pages B and C */
       .page {
         overflow-y: auto;
-        padding: 16px 20px 40px;
+        padding: 22px 24px 48px;
       }
       .wrap {
-        max-width: 1180px;
+        max-width: 1160px;
         margin: 0 auto;
         width: 100%;
       }
       .wrap h2 {
-        font-size: 18px;
-        margin: 4px 0 4px;
+        font-size: 22px;
+        margin: 0 0 4px;
+        letter-spacing: -0.01em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .pill {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent);
+        background: var(--accent-soft);
+        border-radius: 999px;
+        padding: 3px 10px;
       }
       .wrap h3 {
         font-size: 15px;
-        margin: 0 0 8px;
+        margin: 0 0 10px;
       }
       .card {
         background: var(--panel);
         border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 14px 16px;
-        margin: 14px 0;
+        border-radius: 14px;
+        padding: 18px 20px;
+        margin: 16px 0;
+        box-shadow: var(--shadow);
       }
       .stats {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-        gap: 10px;
-        margin: 8px 0 12px;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+        margin: 10px 0 14px;
       }
       .stat {
         border: 1px solid var(--border);
-        border-radius: 8px;
-        padding: 10px 12px;
+        border-left: 3px solid var(--accent);
+        border-radius: 10px;
+        padding: 12px 14px;
         background: var(--bg);
       }
       .stat .num {
-        font-size: 26px;
-        font-weight: 650;
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
       }
       table {
         border-collapse: collapse;
@@ -310,24 +509,31 @@
       th,
       td {
         text-align: left;
-        padding: 7px 9px;
+        padding: 9px 12px;
         border-bottom: 1px solid var(--border);
         vertical-align: top;
       }
       th {
         color: var(--muted);
-        font-weight: 500;
+        font-weight: 600;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
         white-space: nowrap;
+      }
+      tbody tr:last-child td {
+        border-bottom: 0;
       }
       tr[data-id] {
         cursor: pointer;
       }
       tr[data-id]:hover,
       tr.on {
-        background: var(--bg);
+        background: var(--accent-soft);
       }
       tr.best td {
-        font-weight: 600;
+        font-weight: 650;
+        background: var(--accent-soft);
       }
       .tablewrap {
         overflow-x: auto;
@@ -340,17 +546,18 @@
       }
       .barbox {
         width: 120px;
-        background: var(--bg);
+        background: var(--border);
         border-radius: 4px;
         display: inline-block;
         vertical-align: middle;
-        margin-right: 6px;
+        margin-right: 8px;
       }
       .badge {
         display: inline-block;
-        padding: 1px 8px;
+        padding: 2px 10px;
         border-radius: 999px;
         font-size: 12px;
+        font-weight: 500;
         border: 1px solid var(--border);
       }
       .badge.higher {
@@ -364,20 +571,21 @@
       }
       .seg {
         display: inline-flex;
-        gap: 0;
-        margin: 4px 0 10px;
+        margin: 4px 0 12px;
       }
       .seg button {
         border-radius: 0;
         background: transparent;
         color: var(--text);
         border-color: var(--border);
+        padding: 7px 14px;
+        font-weight: 500;
       }
       .seg button:first-child {
-        border-radius: 6px 0 0 6px;
+        border-radius: 8px 0 0 8px;
       }
       .seg button:last-child {
-        border-radius: 0 6px 6px 0;
+        border-radius: 0 8px 8px 0;
       }
       .seg button.on {
         background: var(--accent);
@@ -388,79 +596,88 @@
         display: flex;
         gap: 6px;
         flex-wrap: wrap;
-        margin: 6px 0;
+        margin: 8px 0;
       }
       .evi {
         font-size: 11px;
         color: var(--muted);
         border: 1px solid var(--border);
-        border-radius: 4px;
-        padding: 0 5px;
-        margin-left: 6px;
+        border-radius: 6px;
+        padding: 0 6px;
+        margin-left: 8px;
         white-space: nowrap;
+        background: var(--bg);
       }
       .warnbox {
         border: 1px solid var(--weak);
-        border-radius: 8px;
-        padding: 8px 12px;
-        margin: 10px 0;
-        background: var(--bg);
+        border-left-width: 4px;
+        border-radius: 10px;
+        padding: 10px 14px;
+        margin: 14px 0;
+        background: var(--panel);
       }
       .err {
         color: var(--blocked);
       }
       .btn {
         display: inline-block;
-        padding: 8px 14px;
+        padding: 9px 16px;
         border: 1px solid var(--accent);
-        border-radius: 6px;
+        border-radius: 8px;
         background: var(--accent);
         color: #fff;
         text-decoration: none;
-        font-size: 14px;
+        font-weight: 550;
       }
       .btn.ghost {
         background: transparent;
         color: var(--accent);
       }
+      .btn:hover {
+        filter: brightness(1.08);
+      }
       .row {
         display: flex;
-        gap: 8px;
+        gap: 10px;
         flex-wrap: wrap;
         align-items: center;
-        margin: 8px 0;
+        margin: 10px 0;
       }
       select {
-        padding: 7px 9px;
+        padding: 9px 12px;
         border: 1px solid var(--border);
-        border-radius: 6px;
-        background: var(--bg);
+        border-radius: 8px;
+        background: var(--panel);
         color: var(--text);
-        font-size: 14px;
+        font: inherit;
       }
-      ul.plain {
-        margin: 6px 0 6px 18px;
+      ul.plain,
+      ol.plain {
+        margin: 6px 0 6px 20px;
         padding: 0;
       }
-      ul.plain li {
-        margin: 4px 0;
+      ul.plain li,
+      ol.plain li {
+        margin: 6px 0;
       }
       details {
-        margin: 6px 0;
+        margin: 8px 0;
       }
       details summary {
         cursor: pointer;
         color: var(--accent);
+        font-weight: 500;
       }
       .mono {
-        font-family: ui-monospace, Consolas, monospace;
+        font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
         font-size: 12px;
         word-break: break-all;
+        white-space: pre-wrap;
       }
       .batch {
         border-left: 3px solid var(--accent);
-        padding: 4px 0 4px 12px;
-        margin: 10px 0;
+        padding: 4px 0 4px 14px;
+        margin: 12px 0;
       }
       @media (max-width: 800px) {
         main {
@@ -469,39 +686,80 @@
         aside {
           width: 100%;
           max-width: none;
-          height: 40%;
+          height: 42%;
           border-left: 0;
           border-top: 1px solid var(--border);
+        }
+        .top .note {
+          display: none;
         }
       }
     </style>
   </head>
   <body>
-    <header>
-      <h1>ScamGraph: pivot engine, campaigns and case files</h1>
+    <header class="top">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#3b5bdb" />
+          <g stroke="#fff" stroke-width="1.6" stroke-linecap="round">
+            <path d="M16 9.5 9 21M16 9.5 23 21M9 21h14" />
+          </g>
+          <g fill="#fff">
+            <circle cx="16" cy="9.5" r="3" />
+            <circle cx="9" cy="21" r="3" />
+            <circle cx="23" cy="21" r="3" />
+          </g>
+        </svg>
+        <div>
+          <div class="name">ScamGraph</div>
+          <div class="tag">Trace a scam network from one link</div>
+        </div>
+      </div>
       <nav id="tabs">
-        <button class="tab on" data-tab="a">A. Pivot explorer</button>
-        <button class="tab" data-tab="b">B. Campaigns and score</button>
-        <button class="tab" data-tab="c">C. Case file</button>
+        <button class="tab on" data-tab="a">
+          <span class="step">A</span>Pivot
+        </button>
+        <button class="tab" data-tab="b">
+          <span class="step">B</span>Campaigns
+        </button>
+        <button class="tab" data-tab="c">
+          <span class="step">C</span>Case file
+        </button>
       </nav>
+      <div class="note">
+        Fictional data only. Maps infrastructure, never people.
+      </div>
     </header>
     <section id="tab-a" class="pane">
       <div class="toolbar">
         <form id="form">
-          <input
-            id="seed"
-            type="text"
-            autocomplete="off"
-            placeholder="Seed: a domain, UPI ID, phone number, IP or type:value"
-          />
+          <div class="search">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <input
+              id="seed"
+              type="text"
+              autocomplete="off"
+              aria-label="Seed indicator"
+              required
+              placeholder="Paste a seed: domain, UPI ID, phone number, IP or type:value"
+            />
+          </div>
           <button type="submit">Pivot</button>
-          <button type="button" class="ghost" id="fit">Reset view</button>
         </form>
-        <div class="chips" id="chips">Examples:</div>
+        <div class="chips" id="chips"><span>Try a campaign:</span></div>
       </div>
       <main>
         <div id="stage">
-          <div id="status"></div>
+          <div id="status" role="status" aria-live="polite" aria-atomic="true"></div>
           <svg
             id="svg"
             viewBox="0 0 1000 700"
@@ -514,15 +772,22 @@
             </g>
           </svg>
           <div class="legend" id="legend"></div>
+          <div class="zoom">
+            <button type="button" id="zin" title="Zoom in">+</button>
+            <button type="button" id="zout" title="Zoom out">&minus;</button>
+            <button type="button" id="fit" title="Fit graph to screen">
+              &#x26F6;
+            </button>
+          </div>
         </div>
         <aside id="detail">
           <h2>How to read this</h2>
           <p class="muted">
-            Enter a seed and press Pivot. Click a node or a line to see why it
-            is connected. Solid lines are stronger evidence; dashed lines are
-            weak evidence (shared hosting, kit, etc.). Strength is a configured
-            rule confidence, not a probability of common ownership. This tool
-            maps infrastructure only and does not identify any person.
+            Paste a seed above and press Pivot. Click a node or a line to see
+            why it is connected. Solid lines are stronger evidence; dashed lines
+            are weak evidence (shared hosting, kit, etc.). Strength is a
+            configured rule confidence, not a probability of common ownership.
+            This tool maps infrastructure only and does not identify any person.
           </p>
         </aside>
       </main>
@@ -567,6 +832,7 @@
         scale = 1,
         tx = 0,
         ty = 0;
+      let pivotRequestId = 0;
 
       function el(name, attrs, parent) {
         const e = document.createElementNS("http://www.w3.org/2000/svg", name);
@@ -578,6 +844,8 @@
         const s = $("status");
         s.textContent = text || "";
         s.className = isError ? "error" : "";
+        s.setAttribute("role", isError ? "alert" : "status");
+        s.setAttribute("aria-live", isError ? "assertive" : "polite");
         s.style.display = text ? "block" : "none";
       }
 
@@ -596,7 +864,7 @@
             const b = document.createElement("button");
             b.type = "button";
             b.className = "chip";
-            b.textContent = c.id + " (" + c.domains + " sites)";
+            b.textContent = c.lure + " · " + c.domains + " sites";
             b.title = "Pivot from " + c.example_seed;
             b.onclick = () => {
               $("seed").value = c.example_seed;
@@ -612,12 +880,15 @@
       async function run(seed) {
         seed = seed.trim();
         if (!seed) return;
+        const requestId = ++pivotRequestId;
         setStatus("Loading...");
         try {
           const data = await api("/api/pivot?seed=" + encodeURIComponent(seed));
+          if (requestId !== pivotRequestId) return;
           setStatus("");
           draw(data);
         } catch (e) {
+          if (requestId !== pivotRequestId) return;
           setStatus("Error: " + e.message, true);
         }
       }
@@ -675,7 +946,7 @@
           };
         });
         nodes.forEach((n) => {
-          const size = n.group === "seed" ? 11 : 6.5;
+          const size = n.group === "seed" ? 12 : 7.5;
           n.size = size;
           const isDomain = n.type === "domain";
           n.el = isDomain
@@ -876,6 +1147,15 @@
         );
       }
       $("fit").onclick = fit;
+      function zoomBy(f) {
+        const next = Math.min(4, Math.max(0.3, scale * f));
+        tx = W / 2 - (W / 2 - tx) * (next / scale);
+        ty = H / 2 - (H / 2 - ty) * (next / scale);
+        scale = next;
+        applyView();
+      }
+      $("zin").onclick = () => zoomBy(1.25);
+      $("zout").onclick = () => zoomBy(0.8);
 
       /* legend with show/hide toggles */
       function renderLegend(list) {
@@ -938,7 +1218,7 @@
         const d = document.createElement("div");
         d.className = "kv";
         add(d, "b", k);
-        d.appendChild(document.createTextNode(" " + v));
+        add(d, "span", String(v));
         parent.appendChild(d);
       }
       function showSummary(data) {
@@ -985,7 +1265,7 @@
           "muted",
         );
         if (ignored.length) {
-          add(a, "h2", "Ignored on purpose");
+          add(a, "h2", "Ignored on purpose", "sec");
           ignored.forEach((n) =>
             kv(a, n.label, n.explanation.replace("Not used for linking: ", "")),
           );
@@ -1003,21 +1283,28 @@
         const a = panel();
         add(a, "h2", n.label);
         kv(a, "Type", n.type);
-        kv(
-          a,
-          "Role",
-          GROUP_NAMES[n.group] || (n.group === "seed" ? "Seed" : n.group),
+        a.appendChild(
+          h(
+            "div",
+            { class: "kv" },
+            h("b", {}, "Role"),
+            h(
+              "span",
+              { class: "role r-" + n.group },
+              GROUP_NAMES[n.group] || (n.group === "seed" ? "Seed" : n.group),
+            ),
+          ),
         );
         if (n.strength != null)
           kv(a, "Strength", Number(n.strength).toFixed(2));
         if (n.weak_hop) kv(a, "Note", "path includes a weak hop");
         if (n.first_seen) kv(a, "Seen", n.first_seen + " to " + n.last_seen);
         if (n.explanation) {
-          add(a, "p", "Why connected", "muted");
+          add(a, "h2", "Why connected", "sec");
           add(a, "pre", n.explanation);
         }
         if (n.alternatives && n.alternatives.length) {
-          add(a, "p", "Other routes (support, not added up)", "muted");
+          add(a, "h2", "Other routes (support, not added up)", "sec");
           n.alternatives.forEach((x) =>
             add(a, "div", x.via + ": " + x.relation + " (" + x.strength + ")"),
           );
@@ -1041,7 +1328,7 @@
           "Confidence",
           Number(l.confidence).toFixed(2) + (l.weak ? " (weak evidence)" : ""),
         );
-        add(a, "p", "Evidence records", "muted");
+        add(a, "h2", "Evidence records", "sec");
         add(a, "pre", (l.record_ids || []).join(", ") || "none");
       }
       function select(n, l) {
@@ -1169,7 +1456,12 @@
           const wrap = h(
             "div",
             { class: "wrap" },
-            h("h2", {}, "Part B: the campaigns the tool found"),
+            h(
+              "h2",
+              {},
+              h("span", { class: "pill" }, "Part B"),
+              "Campaigns the tool found",
+            ),
             h(
               "p",
               { class: "muted" },
@@ -1603,7 +1895,7 @@
             h(
               "div",
               { class: "wrap" },
-              h("h2", {}, "Part C: case file"),
+              h("h2", {}, h("span", { class: "pill" }, "Part C"), "Case file"),
               h(
                 "p",
                 { class: "muted" },
