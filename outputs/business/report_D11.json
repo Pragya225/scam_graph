@@ -1,0 +1,70 @@
+{
+ "sample": {
+  "id": "D11",
+  "label": "Partial name: suggestions only, no guess",
+  "text": "Meridian Capital"
+ },
+ "input": {
+  "kind": "name",
+  "text": "Meridian Capital"
+ },
+ "match_status": "no_match",
+ "business": null,
+ "candidates": [
+  {
+   "id": "BZ01",
+   "name": "Meridian Capital Advisors",
+   "kind": "investment_adviser",
+   "city": "Pune",
+   "evidence_ids": [
+    "EV-NAM-BZ01"
+   ]
+  },
+  {
+   "id": "BZ12",
+   "name": "Meridian Capital Advisory Services",
+   "kind": "investment_adviser",
+   "city": "Nagpur",
+   "evidence_ids": [
+    "EV-NAM-BZ12"
+   ]
+  }
+ ],
+ "resolved_by": null,
+ "needs_choice": false,
+ "findings": {
+  "name": {
+   "source": "SRC-NAM",
+   "source_name": "Synthetic business-name index",
+   "scope": "Every business name in this fictional world.",
+   "status": "Not found",
+   "evidence_ids": [
+    "SRC-NAM"
+   ],
+   "reason": "No business in the name index matches exactly."
+  }
+ },
+ "claims": [],
+ "contacts": [],
+ "footprint": [],
+ "verdict": "Unverified",
+ "verdict_reasons": [
+  "No business in the local records matches the input."
+ ],
+ "trust_score": 50,
+ "score_breakdown": [
+  {
+   "points": 50,
+   "reason": "Starting point: insufficient information.",
+   "evidence_ids": []
+  }
+ ],
+ "notices": [],
+ "limitations": [
+  "Based only on the local synthetic snapshot; nothing was looked up live.",
+  "Found, Not found and Not checked describe the defined snapshots only. Not found is not proof that a business does not exist.",
+  "Names match exactly (name or alias). Similar names are suggestions only.",
+  "The score uses configured points, not measured probabilities.",
+  "This report maps businesses and their channels, never the people behind them."
+ ]
+}

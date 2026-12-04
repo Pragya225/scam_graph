@@ -1,0 +1,41 @@
+{
+ "sample_world": {
+  "worlds": 1,
+  "cases": 13,
+  "correct": 13,
+  "accuracy": 1.0,
+  "false_likely": 0,
+  "missed_likely": 0,
+  "uncited": 0,
+  "wording_ok": true,
+  "injection_ok": true
+ },
+ "fresh": {
+  "standard": {
+   "worlds": 10,
+   "cases": 130,
+   "correct": 130,
+   "accuracy": 1.0,
+   "false_likely": 0,
+   "missed_likely": 0,
+   "uncited": 0,
+   "wording_ok": true,
+   "injection_ok": true,
+   "seeds": "301 to 310",
+   "wrong": []
+  },
+  "hard": {
+   "worlds": 10,
+   "cases": 130,
+   "correct": 130,
+   "accuracy": 1.0,
+   "false_likely": 0,
+   "missed_likely": 0,
+   "uncited": 0,
+   "wording_ok": true,
+   "injection_ok": true,
+   "seeds": "301 to 310",
+   "wrong": []
+  }
+ }
+}

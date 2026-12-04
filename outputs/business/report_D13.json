@@ -1,0 +1,149 @@
+{
+ "sample": {
+  "id": "D13",
+  "label": "Look-alike name that is a different real firm",
+  "text": "Meridian Capital Advisory Services"
+ },
+ "input": {
+  "kind": "name",
+  "text": "Meridian Capital Advisory Services"
+ },
+ "match_status": "matched",
+ "business": {
+  "id": "BZ12",
+  "name": "Meridian Capital Advisory Services",
+  "kind": "investment_adviser",
+  "city": "Nagpur"
+ },
+ "candidates": [],
+ "resolved_by": "exact name match",
+ "needs_choice": false,
+ "findings": {
+  "name": {
+   "source": "SRC-NAM",
+   "source_name": "Synthetic business-name index",
+   "scope": "Every business name in this fictional world.",
+   "status": "Found",
+   "value": {
+    "name": "Meridian Capital Advisory Services"
+   },
+   "evidence_ids": [
+    "EV-NAM-BZ12"
+   ]
+  },
+  "registry": {
+   "source": "SRC-REG",
+   "source_name": "Synthetic company registry snapshot",
+   "scope": "All fictional businesses in this world, as of 2026-11-30",
+   "status": "Found",
+   "value": {
+    "registry_id": "EX-U00012-2017",
+    "since": 2017,
+    "status": "Active"
+   },
+   "evidence_ids": [
+    "EV-REG-BZ12"
+   ]
+  },
+  "gst": {
+   "source": "SRC-GST",
+   "source_name": "Synthetic GST taxpayer snapshot",
+   "scope": "All fictional businesses in this world, as of 2026-11-30",
+   "status": "Found",
+   "value": {
+    "gstin": "00EXMCA0012A1Z0",
+    "status": "Active"
+   },
+   "evidence_ids": [
+    "EV-GST-BZ12"
+   ]
+  },
+  "regulator": {
+   "source": "SRC-RGL",
+   "source_name": "Synthetic securities regulator register",
+   "scope": "Investment advisers and stock brokers only, as of 2026-11-30. Other kinds are outside this snapshot.",
+   "status": "Found",
+   "value": {
+    "body": "SEBI",
+    "category": "Investment Adviser",
+    "reg_no": "EX-INA-0518",
+    "status": "Registered"
+   },
+   "evidence_ids": [
+    "EV-RGL-BZ12"
+   ]
+  },
+  "channels": {
+   "source": "SRC-CHN",
+   "source_name": "Synthetic declared official channels",
+   "scope": "Websites, phones and UPI IDs a business declared as its own, as of 2026-11-30",
+   "status": "Found",
+   "value": {
+    "domains": [
+     "meridian-advisory.example"
+    ],
+    "phones": [
+     "5100000112"
+    ],
+    "upi": []
+   },
+   "evidence_ids": [
+    "EV-CHN-BZ12"
+   ]
+  }
+ },
+ "claims": [],
+ "contacts": [],
+ "footprint": [
+  {
+   "indicator": "meridian-advisory[.]example",
+   "type": "domain",
+   "role": "official channel",
+   "campaign": null,
+   "evidence_ids": [],
+   "status": "Not found",
+   "note": "Not seen in the local observation records."
+  }
+ ],
+ "verdict": "Records consistent",
+ "verdict_reasons": [
+  "Registry, GST and regulator records agree with each other and with the input. Local snapshot only; this is not an endorsement."
+ ],
+ "trust_score": 75,
+ "score_breakdown": [
+  {
+   "points": 50,
+   "reason": "Starting point: insufficient information.",
+   "evidence_ids": []
+  },
+  {
+   "points": 10,
+   "reason": "Registry record is Active.",
+   "evidence_ids": [
+    "EV-REG-BZ12"
+   ]
+  },
+  {
+   "points": 5,
+   "reason": "GST registration is Active.",
+   "evidence_ids": [
+    "EV-GST-BZ12"
+   ]
+  },
+  {
+   "points": 10,
+   "reason": "Registered in the regulator snapshot.",
+   "evidence_ids": [
+    "EV-RGL-BZ12"
+   ]
+  }
+ ],
+ "notices": [],
+ "limitations": [
+  "Based only on the local synthetic snapshot; nothing was looked up live.",
+  "Found, Not found and Not checked describe the defined snapshots only. Not found is not proof that a business does not exist.",
+  "Names match exactly (name or alias). Similar names are suggestions only.",
+  "The score uses configured points, not measured probabilities.",
+  "This report maps businesses and their channels, never the people behind them."
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "campaign_domains_used": {
+  "courier": "swiftkite-194.example",
+  "kyc": "accountupdate-958.example"
+ },
+ "cases": {
+  "D01": {
+   "business_id": "BZ01",
+   "match_status": "matched",
+   "verdict": "Records consistent"
+  },
+  "D02": {
+   "business_id": null,
+   "match_status": "ambiguous",
+   "verdict": "Unverified"
+  },
+  "D03": {
+   "business_id": "BZ06",
+   "match_status": "matched",
+   "verdict": "Unverified"
+  },
+  "D04": {
+   "business_id": "BZ07",
+   "match_status": "matched",
+   "verdict": "Unverified"
+  },
+  "D05": {
+   "business_id": "BZ01",
+   "match_status": "matched",
+   "verdict": "Likely impersonation"
+  },
+  "D06": {
+   "business_id": "BZ01",
+   "match_status": "matched",
+   "verdict": "Likely impersonation"
+  },
+  "D07": {
+   "business_id": "BZ02",
+   "match_status": "matched",
+   "verdict": "Likely impersonation"
+  },
+  "D08": {
+   "business_id": "BZ01",
+   "match_status": "matched",
+   "verdict": "Records consistent"
+  },
+  "D09": {
+   "business_id": "BZ09",
+   "match_status": "matched",
+   "verdict": "Unverified"
+  },
+  "D10": {
+   "business_id": null,
+   "match_status": "no_match",
+   "verdict": "Unverified"
+  },
+  "D11": {
+   "business_id": null,
+   "match_status": "no_match",
+   "verdict": "Unverified"
+  },
+  "D12": {
+   "business_id": "BZ03",
+   "match_status": "matched",
+   "verdict": "Likely impersonation"
+  },
+  "D13": {
+   "business_id": "BZ12",
+   "match_status": "matched",
+   "verdict": "Records consistent"
+  }
+ },
+ "roles": {
+  "BZ01": "established_firm_impersonated",
+  "BZ02": "established_firm_impersonated",
+  "BZ03": "established_firm_impersonated",
+  "BZ04": "same_name_pair",
+  "BZ05": "same_name_pair",
+  "BZ06": "closed_company",
+  "BZ07": "fake_company",
+  "BZ08": "established_firm",
+  "BZ09": "established_firm",
+  "BZ10": "established_firm",
+  "BZ11": "established_firm",
+  "BZ12": "look_alike_name_real_firm"
+ }
+}

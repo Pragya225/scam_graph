@@ -2,7 +2,9 @@
 
     python3 -m world.generate --seed 1 --out world_data
 
-The key is written here and read only by eval/.
+The key is written here and read only by eval/. Part D's business files
+(businesses.json, business_samples.json, business_key.json) are written
+beside it by world/businesses.py; they never touch records.jsonl.
 """
 import argparse
 import json
@@ -15,6 +17,7 @@ import rulebook
 from core.models import Record, write_records
 from core.normalize import normalize
 from world import decoys
+from world.businesses import write_business_files
 from world.fake import DOC_ASNS, Draft, Pool
 from world.templates import (BRIDGE_DOMAINS, CAMPAIGNS, DOMAINS_PER_IP,
                              INJECTED_TEXTS, PHONES_PER_WAVE, UPIS_PER_WAVE)
@@ -202,6 +205,20 @@ def campaign_indicator_count(key) -> int:
                if v in campaigns and not k.startswith("asn:"))
 
 
+def campaign_domains(records, key) -> dict:
+    """First-seen domain of the KYC and courier campaigns. Two Part D
+    samples quote them, so the check runs against this world's real data."""
+    wanted, found = ("kyc", "courier"), {}
+    for r in sorted(records, key=lambda r: (r.first_seen, r.record_id)):
+        domain = r.fields.get("domain")
+        if not domain:
+            continue
+        label = key["labels"].get(normalize("domain", domain).key)
+        if label in wanted and label not in found:
+            found[label] = domain
+    return found
+
+
 def write_world(out_dir, seed: int, profile: str = "standard") -> dict:
     records, key = generate(seed, profile)
     count = campaign_indicator_count(key)
@@ -212,8 +229,9 @@ def write_world(out_dir, seed: int, profile: str = "standard") -> dict:
     write_records(out / "records.jsonl", records)
     (out / "answer_key.json").write_text(
         json.dumps(key, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    businesses = write_business_files(out, campaign_domains(records, key))
     return {"records": len(records), "indicators": len(key["labels"]),
-            "campaign_indicators": count}
+            "campaign_indicators": count, **businesses}
 
 
 def main(argv=None):

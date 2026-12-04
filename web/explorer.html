@@ -77,7 +77,10 @@
         cursor: pointer;
         transition:
           filter 0.12s,
-          background 0.12s;
+          background 0.12s,
+          border-color 0.12s,
+          box-shadow 0.12s,
+          transform 0.12s;
       }
       button:hover {
         filter: brightness(1.08);
@@ -96,13 +99,14 @@
 
       /* top bar */
       header.top {
-        background: var(--top);
+        background: linear-gradient(110deg, var(--top), #172554);
         color: #fff;
         display: flex;
         align-items: center;
         gap: 22px;
         padding: 10px 20px;
         flex-wrap: wrap;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       }
       .brand {
         display: flex;
@@ -126,9 +130,13 @@
       }
       nav#tabs {
         display: flex;
-        gap: 4px;
+        gap: 3px;
         margin-left: 8px;
         flex-wrap: wrap;
+        padding: 3px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.12);
       }
       .tab {
         background: transparent;
@@ -149,6 +157,7 @@
         background: rgba(255, 255, 255, 0.14);
         color: #fff;
         border-color: rgba(255, 255, 255, 0.22);
+        box-shadow: 0 1px 5px rgba(0, 0, 0, 0.18);
       }
       .tab .step {
         width: 20px;
@@ -185,6 +194,9 @@
         padding: 14px 20px 12px;
         background: var(--panel);
         border-bottom: 1px solid var(--border);
+        box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+        position: relative;
+        z-index: 1;
       }
       form {
         display: flex;
@@ -261,8 +273,12 @@
         position: relative;
         min-width: 0;
         background-color: var(--panel);
-        background-image: radial-gradient(var(--grid) 1.2px, transparent 1.2px);
-        background-size: 22px 22px;
+        background-image:
+          radial-gradient(var(--grid) 1px, transparent 1px),
+          radial-gradient(ellipse at 50% 45%, rgba(59, 91, 219, 0.035), transparent 70%);
+        background-size:
+          22px 22px,
+          100% 100%;
       }
       svg {
         width: 100%;
@@ -482,6 +498,14 @@
         padding: 18px 20px;
         margin: 16px 0;
         box-shadow: var(--shadow);
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s,
+          transform 0.15s;
+      }
+      .card:hover {
+        border-color: color-mix(in srgb, var(--accent) 28%, var(--border));
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
       }
       .stats {
         display: grid;
@@ -679,19 +703,178 @@
         padding: 4px 0 4px 14px;
         margin: 12px 0;
       }
+      .business-form {
+        display: grid;
+        gap: 10px;
+        max-width: 900px;
+      }
+      .business-form textarea {
+        width: 100%;
+        min-height: 112px;
+        resize: vertical;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--bg);
+        color: var(--text);
+        font: inherit;
+      }
+      .business-form textarea:focus {
+        outline: 3px solid var(--accent-soft);
+        border-color: var(--accent);
+      }
+      .business-samples {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        margin-top: 12px;
+      }
+      .business-samples .chip {
+        text-align: left;
+      }
+      .business-result-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 12px;
+      }
+      .business-card {
+        min-width: 0;
+        padding: 14px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--bg);
+      }
+      .business-card h4 {
+        margin: 0 0 8px;
+        font-size: 14px;
+      }
+      .business-card p {
+        margin: 6px 0;
+      }
+      .business-status {
+        display: inline-block;
+        padding: 2px 9px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 650;
+      }
+      .business-status.found,
+      .business-status.official,
+      .business-status.supported,
+      .business-status.consistent {
+        color: var(--linked);
+        border-color: var(--linked);
+      }
+      .business-status.not-found,
+      .business-status.foreign,
+      .business-status.contradicted,
+      .business-status.likely {
+        color: var(--blocked);
+        border-color: var(--blocked);
+      }
+      .business-status.not-checked,
+      .business-status.not-comparable,
+      .business-status.not-checkable,
+      .business-status.not-in-records,
+      .business-status.unverified {
+        color: var(--weak);
+        border-color: var(--weak);
+      }
+      .business-score {
+        font-size: 30px;
+        font-weight: 750;
+        letter-spacing: -0.03em;
+      }
+      .business-score-track {
+        height: 10px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: var(--border);
+      }
+      .business-score-fill {
+        height: 100%;
+        background: var(--accent);
+        transition: width 0.2s ease;
+      }
+      .business-points {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .business-points:last-child {
+        border-bottom: 0;
+      }
+      .business-points strong {
+        white-space: nowrap;
+      }
+      .business-candidate {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .business-candidate:last-child {
+        border-bottom: 0;
+      }
+      .business-candidate > div {
+        min-width: 0;
+      }
+      .business-value {
+        display: grid;
+        grid-template-columns: minmax(100px, 0.6fr) minmax(0, 1.4fr);
+        gap: 4px 10px;
+        margin: 10px 0;
+        font-size: 12px;
+      }
+      .business-value dt {
+        color: var(--muted);
+      }
+      .business-value dd {
+        margin: 0;
+        overflow-wrap: anywhere;
+      }
       @media (max-width: 800px) {
+        #tab-a {
+          overflow-y: auto;
+        }
         main {
+          flex: none;
           flex-direction: column;
+        }
+        #stage {
+          flex: none;
+          height: 40vh;
+          min-height: 180px;
+          max-height: 380px;
         }
         aside {
           width: 100%;
           max-width: none;
-          height: 42%;
+          height: auto;
+          min-height: 200px;
+          flex: none;
           border-left: 0;
           border-top: 1px solid var(--border);
         }
         .top .note {
           display: none;
+        }
+      }
+      @media (max-width: 560px) {
+        .page {
+          padding: 16px 14px 36px;
+        }
+        .business-candidate {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .business-value {
+          grid-template-columns: 1fr;
         }
       }
     </style>
@@ -724,6 +907,9 @@
         </button>
         <button class="tab" data-tab="c">
           <span class="step">C</span>Case file
+        </button>
+        <button class="tab" data-tab="d">
+          <span class="step">D</span>Business
         </button>
       </nav>
       <div class="note">
@@ -794,6 +980,7 @@
     </section>
     <section id="tab-b" class="pane page" hidden></section>
     <section id="tab-c" class="pane page" hidden></section>
+    <section id="tab-d" class="pane page" hidden></section>
     <script>
       const COLORS = {
         seed: "--seed",
@@ -849,8 +1036,8 @@
         s.style.display = text ? "block" : "none";
       }
 
-      async function api(path) {
-        const res = await fetch(path);
+      async function api(path, options) {
+        const res = await fetch(path, options);
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || res.statusText);
         return data;
@@ -1427,11 +1614,12 @@
         document
           .querySelectorAll("#tabs .tab")
           .forEach((b) => b.classList.toggle("on", b.dataset.tab === name));
-        ["a", "b", "c"].forEach((t) => {
+        ["a", "b", "c", "d"].forEach((t) => {
           $("tab-" + t).hidden = t !== name;
         });
         if (name === "b") loadB();
         if (name === "c") loadC();
+        if (name === "d") loadD();
       }
       document.querySelectorAll("#tabs .tab").forEach((b) => {
         b.onclick = () => showTab(b.dataset.tab);
@@ -2235,6 +2423,494 @@
           ),
         ]);
         fill();
+      }
+
+      let businessRequestId = 0;
+      const BUSINESS_FINDING_LABELS = {
+        name: "Business name",
+        registry: "Company registry",
+        gst: "GST",
+        regulator: "Regulator",
+        channels: "Declared channels",
+      };
+
+      function businessStatusClass(value) {
+        const status = String(value).toLowerCase();
+        if (
+          ["found", "supported", "official", "records consistent"].includes(
+            status,
+          )
+        )
+          return "found";
+        if (
+          ["likely impersonation", "foreign", "contradicted"].includes(status)
+        )
+          return "likely";
+        return "not-checked";
+      }
+
+      function businessBadge(value) {
+        return h(
+          "span",
+          { class: "business-status " + businessStatusClass(value) },
+          value,
+        );
+      }
+
+      function businessValue(value) {
+        if (Array.isArray(value)) return value.join(", ");
+        return String(value);
+      }
+
+      function renderBusinessCandidates(report, query) {
+        if (!report.candidates || !report.candidates.length) return null;
+        const title = report.needs_choice
+          ? "More than one business matches. Choose the correct record:"
+          : "Possible name suggestions (not selected automatically):";
+        return h(
+          "div",
+          { class: "card" },
+          h("h3", {}, title),
+          report.candidates.map((candidate) =>
+            h(
+              "div",
+              { class: "business-candidate" },
+              h(
+                "div",
+                {},
+                h("b", {}, candidate.name),
+                h(
+                  "div",
+                  { class: "muted" },
+                  [candidate.kind, candidate.city, candidate.id]
+                    .filter(Boolean)
+                    .join(" · "),
+                ),
+                evidence(candidate.evidence_ids),
+              ),
+              h(
+                "button",
+                {
+                  type: "button",
+                  class: "ghost",
+                  onclick: () => runBusinessCheck(query, candidate.id),
+                },
+                "Check this record",
+              ),
+            ),
+          ),
+        );
+      }
+
+      function renderBusinessFindings(findings) {
+        return h(
+          "div",
+          { class: "business-result-grid" },
+          Object.entries(findings || {}).map(([field, finding]) => {
+            const value = finding.value || {};
+            const values = Object.entries(value);
+            return h(
+              "article",
+              { class: "business-card" },
+              h(
+                "div",
+                { class: "row" },
+                h(
+                  "h4",
+                  {},
+                  BUSINESS_FINDING_LABELS[field] || field,
+                ),
+                businessBadge(finding.status),
+              ),
+              h("p", { class: "muted" }, finding.source_name || finding.source),
+              values.length
+                ? h(
+                    "dl",
+                    { class: "business-value" },
+                    values.flatMap(([key, item]) => [
+                      h("dt", {}, key.replace(/_/g, " ")),
+                      h("dd", {}, businessValue(item)),
+                    ]),
+                  )
+                : null,
+              finding.reason
+                ? h("p", { class: "muted" }, finding.reason)
+                : null,
+              finding.scope
+                ? h("p", { class: "muted" }, "Scope: " + finding.scope)
+                : null,
+              evidence(finding.evidence_ids),
+            );
+          }),
+        );
+      }
+
+      function renderBusinessReport(report, query) {
+        const result = $("business-result");
+        const verdictClass = businessStatusClass(report.verdict);
+        const score = report.trust_score;
+        const scoreCard =
+          score == null
+            ? h(
+                "div",
+                { class: "business-card" },
+                h("h4", {}, "Trust score"),
+                h(
+                  "p",
+                  { class: "muted" },
+                  "Not scored until one business is identified.",
+                ),
+              )
+            : h(
+                "div",
+                { class: "business-card" },
+                h("h4", {}, "Configured trust score"),
+                h(
+                  "div",
+                  { class: "business-score" },
+                  score + " / 100",
+                ),
+                h(
+                  "div",
+                  {
+                    class: "business-score-track",
+                    role: "progressbar",
+                    "aria-label": "Configured trust score",
+                    "aria-valuemin": "0",
+                    "aria-valuemax": "100",
+                    "aria-valuenow": String(score),
+                  },
+                  h("div", {
+                    class: "business-score-fill",
+                    style:
+                      "width:" + Math.max(0, Math.min(100, Number(score))) + "%",
+                  }),
+                ),
+                h(
+                  "p",
+                  { class: "muted" },
+                  "Rule-based points, not a probability or a safety guarantee.",
+                ),
+                h(
+                  "div",
+                  {},
+                  (report.score_breakdown || []).map((part) =>
+                    h(
+                      "div",
+                      { class: "business-points" },
+                      h(
+                        "span",
+                        {},
+                        part.reason,
+                        evidence(part.evidence_ids),
+                      ),
+                      h(
+                        "strong",
+                        {},
+                        (part.points > 0 ? "+" : "") + part.points,
+                      ),
+                    ),
+                  ),
+                ),
+              );
+        const business = report.business;
+        const topCard = h(
+          "div",
+          { class: "card" },
+          h(
+            "div",
+            { class: "row" },
+            h(
+              "h3",
+              {},
+              business ? business.name : "Business match",
+            ),
+            businessBadge(report.verdict),
+          ),
+          h(
+            "p",
+            { class: "muted" },
+            business
+              ? [business.kind, business.city, business.id]
+                  .filter(Boolean)
+                  .join(" · ")
+              : "No unique business record was selected.",
+          ),
+          (report.verdict_reasons || []).length
+            ? h(
+                "ul",
+                { class: "plain" },
+                report.verdict_reasons.map((reason) => h("li", {}, reason)),
+              )
+            : null,
+          report.resolved_by
+            ? h(
+                "p",
+                { class: "muted" },
+                "Matched by: " + report.resolved_by,
+              )
+            : null,
+        );
+        const claims = (report.claims || []).length
+          ? h(
+              "div",
+              { class: "card" },
+              h("h3", {}, "Claims checked"),
+              report.claims.map((claim) =>
+                h(
+                  "div",
+                  { class: "business-card" },
+                  h(
+                    "div",
+                    { class: "row" },
+                    h("b", {}, claim.claim),
+                    businessBadge(claim.outcome),
+                  ),
+                  h("p", {}, claim.explanation),
+                  evidence(claim.evidence_ids),
+                ),
+              ),
+            )
+          : h(
+              "div",
+              { class: "card" },
+              h("h3", {}, "Claims checked"),
+              h(
+                "p",
+                { class: "muted" },
+                "No registration or credential claim was found in the input.",
+              ),
+            );
+        const contacts = (report.contacts || []).length
+          ? h(
+              "div",
+              { class: "card" },
+              h("h3", {}, "Message contacts"),
+              h(
+                "div",
+                { class: "business-result-grid" },
+                report.contacts.map((contact) =>
+                  h(
+                    "article",
+                    { class: "business-card" },
+                    h(
+                      "div",
+                      { class: "row" },
+                      h("b", {}, contact.type),
+                      businessBadge(
+                        contact.classification === "not_comparable"
+                          ? "Not checked"
+                          : contact.classification === "official"
+                            ? "Official"
+                            : "Foreign",
+                      ),
+                    ),
+                    h("div", { class: "mono" }, contact.value),
+                    h("p", { class: "muted" }, contact.note),
+                    evidence(contact.evidence_ids),
+                  ),
+                ),
+              ),
+              h(
+                "p",
+                { class: "muted" },
+                "Foreign means the business did not declare the contact; by itself, it does not prove impersonation.",
+              ),
+            )
+          : null;
+        const footprint = (report.footprint || []).length
+          ? h(
+              "div",
+              { class: "card" },
+              h("h3", {}, "Local scam-graph footprint"),
+              h(
+                "div",
+                { class: "business-result-grid" },
+                report.footprint.map((item) =>
+                  h(
+                    "article",
+                    { class: "business-card" },
+                    h(
+                      "div",
+                      { class: "row" },
+                      h("b", {}, item.role),
+                      businessBadge(item.status),
+                    ),
+                    h("div", { class: "mono" }, item.indicator),
+                    item.campaign
+                      ? h(
+                          "button",
+                          {
+                            type: "button",
+                            class: "ghost",
+                            onclick: () => openCampaign(item.campaign),
+                          },
+                          "Open campaign " + item.campaign,
+                        )
+                      : null,
+                    h("p", { class: "muted" }, item.note),
+                    evidence(item.evidence_ids),
+                  ),
+                ),
+              ),
+            )
+          : null;
+        const notices = [
+          ...(report.notices || []),
+          ...(report.limitations || []),
+        ];
+        const resultCards = [
+          topCard,
+          renderBusinessCandidates(report, query),
+          h(
+            "div",
+            { class: "card" },
+            h("h3", {}, "Source findings"),
+            renderBusinessFindings(report.findings),
+          ),
+          claims,
+          contacts,
+          footprint,
+          h(
+            "div",
+            { class: "card" },
+            scoreCard,
+          ),
+          notices.length
+            ? h(
+                "div",
+                { class: "warnbox" },
+                h("b", {}, "Scope and limitations"),
+                h(
+                  "ul",
+                  { class: "plain" },
+                  notices.map((notice) => h("li", {}, notice)),
+                ),
+              )
+            : null,
+        ];
+        result.replaceChildren(...resultCards.filter(Boolean));
+      }
+
+      async function runBusinessCheck(query, choose) {
+        const result = $("business-result");
+        const submit = $("business-submit");
+        const requestId = ++businessRequestId;
+        submit.disabled = true;
+        result.replaceChildren(
+          h(
+            "div",
+            { class: "card muted", role: "status", "aria-live": "polite" },
+            "Checking the local fictional records...",
+          ),
+        );
+        try {
+          const report = await api("/api/business/check", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ query, choose }),
+          });
+          if (requestId !== businessRequestId) return;
+          renderBusinessReport(report, query);
+        } catch (e) {
+          if (requestId !== businessRequestId) return;
+          result.replaceChildren(
+            h("div", { class: "card err", role: "alert" }, "Error: " + e.message),
+          );
+        } finally {
+          if (requestId === businessRequestId) submit.disabled = false;
+        }
+      }
+
+      function loadD() {
+        const root = $("tab-d");
+        if (root.dataset.loaded) return;
+        root.dataset.loaded = "1";
+        const query = h("textarea", {
+          id: "business-query",
+          rows: "4",
+          maxlength: "5000",
+          required: "",
+          "aria-label": "Business name or message",
+          placeholder:
+            "Enter a business name or paste a message to check...",
+        });
+        const form = h(
+          "form",
+          { id: "business-form", class: "business-form" },
+          query,
+          h(
+            "div",
+            { class: "row" },
+            h(
+              "button",
+              { id: "business-submit", type: "submit" },
+              "Check business",
+            ),
+          ),
+        );
+        const samples = h("div", { id: "business-samples", class: "business-samples" });
+        const result = h("div", { id: "business-result" });
+        root.replaceChildren(
+          h(
+            "div",
+            { class: "wrap" },
+            h(
+              "h2",
+              {},
+              h("span", { class: "pill" }, "Part D"),
+              "Business Verification",
+            ),
+            h(
+              "p",
+              { class: "muted" },
+              'Check a business name or pasted message against the local fictional registry, GST, regulator and declared-channel snapshots. No live lookups.',
+            ),
+            h(
+              "div",
+              { class: "warnbox" },
+              h("b", {}, "Important"),
+              ' Findings describe only this synthetic world. "Records consistent" is not an endorsement; the score is a configured rule score, not a probability.',
+            ),
+            form,
+            h("p", { class: "muted" }, "Try a sample scenario:"),
+            samples,
+            result,
+          ),
+        );
+        form.addEventListener("submit", (ev) => {
+          ev.preventDefault();
+          runBusinessCheck(query.value.trim());
+        });
+        api("/api/business/samples")
+          .then((data) => {
+            samples.replaceChildren(
+              ...(data.samples || []).map((sample) =>
+                h(
+                  "button",
+                  {
+                    type: "button",
+                    class: "chip",
+                    title: sample.label,
+                    onclick: () => {
+                      query.value = sample.text;
+                      runBusinessCheck(sample.text);
+                    },
+                  },
+                  sample.id + " · " + sample.label,
+                ),
+              ),
+            );
+          })
+          .catch((e) => {
+            samples.replaceChildren(
+              h(
+                "span",
+                { class: "err" },
+                "Could not load sample scenarios: " + e.message,
+              ),
+            );
+          });
       }
 
       $("form").addEventListener("submit", (ev) => {

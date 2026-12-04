@@ -1,0 +1,409 @@
+{
+ "businesses": [
+  {
+   "aliases": [
+    "Meridian Capital Advisors Pvt Ltd"
+   ],
+   "channels": {
+    "domains": [
+     "meridiancapital.example"
+    ],
+    "evidence_id": "EV-CHN-BZ01",
+    "phones": [
+     "5100000101"
+    ],
+    "upi": [
+     "meridian.fees@examplebank"
+    ]
+   },
+   "city": "Pune",
+   "gst": {
+    "evidence_id": "EV-GST-BZ01",
+    "gstin": "00EXMCA0001A1Z0",
+    "status": "Active"
+   },
+   "id": "BZ01",
+   "kind": "investment_adviser",
+   "name": "Meridian Capital Advisors",
+   "name_evidence": "EV-NAM-BZ01",
+   "registry": {
+    "evidence_id": "EV-REG-BZ01",
+    "registry_id": "EX-U00001-2014",
+    "since": 2014,
+    "status": "Active"
+   },
+   "regulator": {
+    "body": "SEBI",
+    "category": "Investment Adviser",
+    "evidence_id": "EV-RGL-BZ01",
+    "reg_no": "EX-INA-0412",
+    "status": "Registered"
+   }
+  },
+  {
+   "aliases": [
+    "Nimbus Bank Ltd"
+   ],
+   "channels": {
+    "domains": [
+     "nimbusbank.example"
+    ],
+    "evidence_id": "EV-CHN-BZ02",
+    "phones": [
+     "5100000102"
+    ],
+    "upi": []
+   },
+   "city": "Mumbai",
+   "gst": {
+    "evidence_id": "EV-GST-BZ02",
+    "gstin": "00EXNBX0002A1Z0",
+    "status": "Active"
+   },
+   "id": "BZ02",
+   "kind": "bank",
+   "name": "Nimbus Bank",
+   "name_evidence": "EV-NAM-BZ02",
+   "registry": {
+    "evidence_id": "EV-REG-BZ02",
+    "registry_id": "EX-U00002-2009",
+    "since": 2009,
+    "status": "Active"
+   },
+   "regulator": null
+  },
+  {
+   "aliases": [
+    "SwiftKite Courier Pvt Ltd",
+    "SwiftKite"
+   ],
+   "channels": {
+    "domains": [
+     "swiftkite.example"
+    ],
+    "evidence_id": "EV-CHN-BZ03",
+    "phones": [
+     "5100000103"
+    ],
+    "upi": []
+   },
+   "city": "Delhi",
+   "gst": {
+    "evidence_id": "EV-GST-BZ03",
+    "gstin": "00EXSCX0003A1Z0",
+    "status": "Active"
+   },
+   "id": "BZ03",
+   "kind": "courier",
+   "name": "SwiftKite Courier",
+   "name_evidence": "EV-NAM-BZ03",
+   "registry": {
+    "evidence_id": "EV-REG-BZ03",
+    "registry_id": "EX-U00003-2016",
+    "since": 2016,
+    "status": "Active"
+   },
+   "regulator": null
+  },
+  {
+   "aliases": [],
+   "channels": {
+    "domains": [
+     "sunrisetraders-jpr.example"
+    ],
+    "evidence_id": "EV-CHN-BZ04",
+    "phones": [
+     "5100000104"
+    ],
+    "upi": []
+   },
+   "city": "Jaipur",
+   "gst": {
+    "evidence_id": "EV-GST-BZ04",
+    "gstin": "00EXSTP0004A1Z0",
+    "status": "Active"
+   },
+   "id": "BZ04",
+   "kind": "trader",
+   "name": "Sunrise Traders Pvt Ltd",
+   "name_evidence": "EV-NAM-BZ04",
+   "registry": {
+    "evidence_id": "EV-REG-BZ04",
+    "registry_id": "EX-U00004-2012",
+    "since": 2012,
+    "status": "Active"
+   },
+   "regulator": null
+  },
+  {
+   "aliases": [],
+   "channels": {
+    "domains": [
+     "sunrisetraders-srt.example"
+    ],
+    "evidence_id": "EV-CHN-BZ05",
+    "phones": [
+     "5100000105"
+    ],
+    "upi": []
+   },
+   "city": "Surat",
+   "gst": {
+    "evidence_id": "EV-GST-BZ05",
+    "gstin": "00EXSTP0005A1Z0",
+    "status": "Active"
+   },
+   "id": "BZ05",
+   "kind": "trader",
+   "name": "Sunrise Traders Pvt Ltd",
+   "name_evidence": "EV-NAM-BZ05",
+   "registry": {
+    "evidence_id": "EV-REG-BZ05",
+    "registry_id": "EX-U00005-2018",
+    "since": 2018,
+    "status": "Active"
+   },
+   "regulator": null
+  },
+  {
+   "aliases": [],
+   "channels": {
+    "domains": [
+     "harborlight.example"
+    ],
+    "evidence_id": "EV-CHN-BZ06",
+    "phones": [
+     "5100000106"
+    ],
+    "upi": []
+   },
+   "city": "Kochi",
+   "gst": {
+    "evidence_id": "EV-GST-BZ06",
+    "gstin": "00EXHLF0006A1Z0",
+    "status": "Cancelled"
+   },
+   "id": "BZ06",
+   "kind": "lender",
+   "name": "Harbor Light Finance",
+   "name_evidence": "EV-NAM-BZ06",
+   "registry": {
+    "evidence_id": "EV-REG-BZ06",
+    "registry_id": "EX-U00006-2011",
+    "since": 2011,
+    "status": "Closed"
+   },
+   "regulator": null
+  },
+  {
+   "aliases": [],
+   "channels": null,
+   "city": "Not on record",
+   "gst": null,
+   "id": "BZ07",
+   "kind": "lender",
+   "name": "QuickCash Loans India",
+   "name_evidence": "EV-NAM-BZ07",
+   "registry": null,
+   "regulator": null
+  },
+  {
+   "aliases": [],
+   "channels": {
+    "domains": [
+     "greenleaforganics.example"
+    ],
+    "evidence_id": "EV-CHN-BZ08",
+    "phones": [
+     "5100000108"
+    ],
+    "upi": []
+   },
+   "city": "Bengaluru",
+   "gst": {
+    "evidence_id": "EV-GST-BZ08",
+    "gstin": "00EXGOL0008A1Z0",
+    "status": "Active"
+   },
+   "id": "BZ08",
+   "kind": "retailer",
+   "name": "Greenleaf Organics LLP",
+   "name_evidence": "EV-NAM-BZ08",
+   "registry": {
+    "evidence_id": "EV-REG-BZ08",
+    "registry_id": "EX-U00008-2019",
+    "since": 2019,
+    "status": "Active"
+   },
+   "regulator": null
+  },
+  {
+   "aliases": [],
+   "channels": {
+    "domains": [
+     "orchidwealth.example"
+    ],
+    "evidence_id": "EV-CHN-BZ09",
+    "phones": [
+     "5100000109"
+    ],
+    "upi": []
+   },
+   "city": "Hyderabad",
+   "gst": {
+    "evidence_id": "EV-GST-BZ09",
+    "gstin": "00EXOWP0009A1Z0",
+    "status": "Active"
+   },
+   "id": "BZ09",
+   "kind": "stock_broker",
+   "name": "Orchid Wealth Partners",
+   "name_evidence": "EV-NAM-BZ09",
+   "registry": {
+    "evidence_id": "EV-REG-BZ09",
+    "registry_id": "EX-U00009-2010",
+    "since": 2010,
+    "status": "Active"
+   },
+   "regulator": {
+    "body": "SEBI",
+    "category": "Stock Broker",
+    "evidence_id": "EV-RGL-BZ09",
+    "reg_no": "EX-INZ-0233",
+    "status": "Registered"
+   }
+  },
+  {
+   "aliases": [],
+   "channels": {
+    "domains": [
+     "pioneerroadways.example"
+    ],
+    "evidence_id": "EV-CHN-BZ10",
+    "phones": [
+     "5100000110"
+    ],
+    "upi": []
+   },
+   "city": "Nagpur",
+   "gst": {
+    "evidence_id": "EV-GST-BZ10",
+    "gstin": "00EXPRL0010A1Z0",
+    "status": "Suspended"
+   },
+   "id": "BZ10",
+   "kind": "courier",
+   "name": "Pioneer Roadways Logistics",
+   "name_evidence": "EV-NAM-BZ10",
+   "registry": {
+    "evidence_id": "EV-REG-BZ10",
+    "registry_id": "EX-U00010-2013",
+    "since": 2013,
+    "status": "Active"
+   },
+   "regulator": null
+  },
+  {
+   "aliases": [],
+   "channels": {
+    "domains": [
+     "taralearning.example"
+    ],
+    "evidence_id": "EV-CHN-BZ11",
+    "phones": [
+     "5100000111"
+    ],
+    "upi": []
+   },
+   "city": "Lucknow",
+   "gst": {
+    "evidence_id": "EV-GST-BZ11",
+    "gstin": "00EXTLS0011A1Z0",
+    "status": "Active"
+   },
+   "id": "BZ11",
+   "kind": "education",
+   "name": "Tara Learning Services",
+   "name_evidence": "EV-NAM-BZ11",
+   "registry": {
+    "evidence_id": "EV-REG-BZ11",
+    "registry_id": "EX-U00011-2020",
+    "since": 2020,
+    "status": "Active"
+   },
+   "regulator": null
+  },
+  {
+   "aliases": [],
+   "channels": {
+    "domains": [
+     "meridian-advisory.example"
+    ],
+    "evidence_id": "EV-CHN-BZ12",
+    "phones": [
+     "5100000112"
+    ],
+    "upi": []
+   },
+   "city": "Nagpur",
+   "gst": {
+    "evidence_id": "EV-GST-BZ12",
+    "gstin": "00EXMCA0012A1Z0",
+    "status": "Active"
+   },
+   "id": "BZ12",
+   "kind": "investment_adviser",
+   "name": "Meridian Capital Advisory Services",
+   "name_evidence": "EV-NAM-BZ12",
+   "registry": {
+    "evidence_id": "EV-REG-BZ12",
+    "registry_id": "EX-U00012-2017",
+    "since": 2017,
+    "status": "Active"
+   },
+   "regulator": {
+    "body": "SEBI",
+    "category": "Investment Adviser",
+    "evidence_id": "EV-RGL-BZ12",
+    "reg_no": "EX-INA-0518",
+    "status": "Registered"
+   }
+  }
+ ],
+ "snapshot_date": "2026-11-30",
+ "sources": {
+  "channels": {
+   "covers": "all",
+   "id": "SRC-CHN",
+   "name": "Synthetic declared official channels",
+   "scope": "Websites, phones and UPI IDs a business declared as its own, as of 2026-11-30"
+  },
+  "gst": {
+   "covers": "all",
+   "id": "SRC-GST",
+   "name": "Synthetic GST taxpayer snapshot",
+   "scope": "All fictional businesses in this world, as of 2026-11-30"
+  },
+  "names": {
+   "covers": "all",
+   "id": "SRC-NAM",
+   "name": "Synthetic business-name index",
+   "scope": "Every business name in this fictional world."
+  },
+  "registry": {
+   "covers": "all",
+   "id": "SRC-REG",
+   "name": "Synthetic company registry snapshot",
+   "scope": "All fictional businesses in this world, as of 2026-11-30"
+  },
+  "regulator": {
+   "covers": [
+    "investment_adviser",
+    "stock_broker"
+   ],
+   "id": "SRC-RGL",
+   "name": "Synthetic securities regulator register",
+   "scope": "Investment advisers and stock brokers only, as of 2026-11-30. Other kinds are outside this snapshot."
+  }
+ }
+}

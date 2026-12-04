@@ -1,0 +1,53 @@
+{
+ "sample": {
+  "id": "D02",
+  "label": "Same-name pair: must ask which one",
+  "text": "Sunrise Traders Pvt Ltd"
+ },
+ "input": {
+  "kind": "name",
+  "text": "Sunrise Traders Pvt Ltd"
+ },
+ "match_status": "ambiguous",
+ "business": null,
+ "candidates": [
+  {
+   "id": "BZ04",
+   "name": "Sunrise Traders Pvt Ltd",
+   "kind": "trader",
+   "city": "Jaipur",
+   "evidence_ids": [
+    "EV-NAM-BZ04"
+   ]
+  },
+  {
+   "id": "BZ05",
+   "name": "Sunrise Traders Pvt Ltd",
+   "kind": "trader",
+   "city": "Surat",
+   "evidence_ids": [
+    "EV-NAM-BZ05"
+   ]
+  }
+ ],
+ "resolved_by": null,
+ "needs_choice": true,
+ "findings": {},
+ "claims": [],
+ "contacts": [],
+ "footprint": [],
+ "verdict": "Unverified",
+ "verdict_reasons": [
+  "More than one business has this name and the input does not say which. Choose one; nothing was auto-selected."
+ ],
+ "trust_score": null,
+ "score_breakdown": [],
+ "notices": [],
+ "limitations": [
+  "Based only on the local synthetic snapshot; nothing was looked up live.",
+  "Found, Not found and Not checked describe the defined snapshots only. Not found is not proof that a business does not exist.",
+  "Names match exactly (name or alias). Similar names are suggestions only.",
+  "The score uses configured points, not measured probabilities.",
+  "This report maps businesses and their channels, never the people behind them."
+ ]
+}

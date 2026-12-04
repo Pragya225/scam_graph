@@ -1,6 +1,7 @@
 PY ?= python
 
-.PHONY: all install world campaigns eval cases test pivot clean
+.PHONY: all install world campaigns eval cases business business-eval
+.PHONY: serve test pivot clean
 
 all: install
 	$(PY) cli.py all
@@ -20,6 +21,15 @@ eval:
 cases:
 	$(PY) cli.py case
 
+business:
+	$(PY) cli.py business $(if $(SAMPLE),--sample $(SAMPLE),"$(QUERY)") $(if $(CHOOSE),--choose $(CHOOSE),)
+
+business-eval:
+	$(PY) cli.py business-eval
+
+serve:
+	$(PY) cli.py serve
+
 test:
 	$(PY) -m pytest -q tests
 
@@ -28,4 +38,4 @@ pivot:
 	$(PY) cli.py pivot $(SEED)
 
 clean:
-	rm -rf outputs
+	$(PY) -c "import shutil; shutil.rmtree('outputs', ignore_errors=True)"

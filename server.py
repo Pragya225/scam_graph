@@ -9,6 +9,9 @@ API
     GET /api/case.pdf?id=C1        Part C: case file as PDF (download)
     GET /api/case.json?id=C1       Part C: case file as JSON (download)
     GET /api/eval                  Part B score (outputs/eval.json)
+    GET /api/business/samples      Part D: example inputs
+    POST /api/business/check       Part D: {"query": "...", "choose": "BZ05"}
+                                   returns the Business Verification report
 Everything else is served from web/.
 Only reads the world files; never calls the internet.
 """
@@ -19,6 +22,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+from core.business import BusinessChecker, load_samples
 from core.cluster import cluster
 from core.graph import Graph
 from core.models import read_records
@@ -31,6 +35,7 @@ ROOT = Path(__file__).parent
 WEB_DIR = ROOT / "web"
 EVAL_JSON = ROOT / "outputs" / "eval.json"
 MAX_NODES = 250
+MAX_BODY_BYTES = 16 * 1024      # a pasted message is short
 
 
 def _ind(indicator) -> dict:
@@ -51,6 +56,24 @@ class App:
         self.profiles = {p.id: p for p in profile_all(
             self.graph, self.clustering, self.records)}
         self._cases = {}
+        self.world_dir = world_dir
+        # Part D reads the graph and clusters, never changes them.
+        has_business = (Path(world_dir) / "businesses.json").exists()
+        self.business = (BusinessChecker.load(world_dir, self.graph,
+                                              self.clustering)
+                         if has_business else None)
+
+    def business_checker(self) -> BusinessChecker:
+        if self.business is None:
+            raise KeyError("no business data. Run: python cli.py world")
+        return self.business
+
+    def business_check(self, text: str, choose=None) -> dict:
+        return self.business_checker().check(text, choose)
+
+    def business_samples(self) -> dict:
+        self.business_checker()
+        return {"samples": load_samples(self.world_dir)}
 
     def case(self, campaign_id: str) -> dict:
         if campaign_id not in self.profiles:
@@ -204,6 +227,8 @@ def make_handler(app: App):
                     return self._json(200, app.case(cid))
                 if url.path == "/api/eval":
                     return self._json(200, app.eval_report())
+                if url.path == "/api/business/samples":
+                    return self._json(200, app.business_samples())
                 if url.path == "/api/pivot":
                     seed = (query.get("seed") or [""])[0].strip()
                     if not seed:
@@ -214,6 +239,32 @@ def make_handler(app: App):
             except Exception as e:                  # keep the server alive
                 return self._json(500, {"error": f"internal error: {e}"})
             return self._static(url.path)
+
+        def do_POST(self):
+            url = urlparse(self.path)
+            if url.path != "/api/business/check":
+                return self._json(404, {"error": "not found"})
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+                if length <= 0:
+                    return self._json(400, {"error": "empty request body"})
+                if length > MAX_BODY_BYTES:
+                    self.close_connection = True
+                    return self._json(413, {"error": "input too large"})
+                body = json.loads(self.rfile.read(length).decode("utf-8"))
+                text = body.get("query") if isinstance(body, dict) else None
+                choose = body.get("choose")
+                if not isinstance(text, str) or not (
+                        choose is None or isinstance(choose, str)):
+                    return self._json(400, {
+                        "error": 'send JSON like {"query": "..."}'})
+                return self._json(200, app.business_check(text, choose))
+            except KeyError as e:
+                return self._json(404, {"error": str(e).strip("'\"")})
+            except ValueError as e:     # bad JSON, empty input, bad choice
+                return self._json(400, {"error": str(e)})
+            except Exception as e:                  # keep the server alive
+                return self._json(500, {"error": f"internal error: {e}"})
 
         def _static(self, path):
             name = "explorer.html" if path in ("/", "") else path.lstrip("/")
