@@ -82,6 +82,21 @@ def _window(graph: Graph, domains) -> Tuple[date, date]:
     windows = [graph.windows[d] for d in domains]
     return min(w[0] for w in windows), max(w[1] for w in windows)
 
+def _time_groups(graph: Graph, domains, max_gap: int) -> List[List[Indicator]]:
+    """Split the holders of one identity value wherever activity pauses for
+    more than max_gap days (a long silence = probably a recycled value)."""
+    ordered = sorted(domains, key=lambda d: (graph.windows[d], d))
+    groups = [[ordered[0]]]
+    reach = graph.windows[ordered[0]][1]
+    for domain in ordered[1:]:
+        first, last = graph.windows[domain]
+        if (first - reach).days > max_gap:
+            groups.append([domain])
+            reach = last
+        else:
+            groups[-1].append(domain)
+            reach = max(reach, last)
+    return groups
 
 def _candidates(graph: Graph, uf: _UnionFind) -> List[Link]:
     """Score every pair of clusters that shares a non-identity value."""
@@ -143,9 +158,11 @@ def cluster(graph: Graph) -> Clustering:
             continue
         if RULE_BY_TYPE[value.type].family != rulebook.SEED_FAMILY:
             continue
-        domains = [d for d, _ in graph.neighbours(value)]
-        for other in domains[1:]:
-            uf.union(domains[0], other)
+        holders = [d for d, _ in graph.neighbours(value)]
+        for group in _time_groups(graph, holders,
+                                  rulebook.IDENTITY_LINK_MAX_GAP_DAYS):
+            for other in group[1:]:
+                uf.union(group[0], other)
 
     merges = []
     while True:                                            # step 2

@@ -46,7 +46,7 @@ MAX_ALTERNATIVE_PATHS = 2
 
 # Clustering (Part B)
 SEED_FAMILY = "identity"            # builds the initial clusters
-MERGE_THRESHOLD = 0.75              # noisy-OR over families
+MERGE_THRESHOLD = 0.70              # noisy-OR over families
 MIN_MERGE_FAMILIES = 2
 NEVER_SUFFICIENT_ALONE = "hosting"
 ATTACH_THRESHOLD = 0.60
@@ -54,6 +54,7 @@ MIN_CAMPAIGN_DOMAINS = 3             # smaller groups stay unassigned
 
 # Case file (Part C). These warn and describe; they never change clusters.
 REUSE_GAP_WARNING_DAYS = 90          # identity value reused after this gap
+IDENTITY_LINK_MAX_GAP_DAYS = REUSE_GAP_WARNING_DAYS  
 NEW_BURST_GAP_DAYS = 3               # later domain starts open a new burst
 
 

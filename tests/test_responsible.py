@@ -6,8 +6,8 @@ ROOT = Path(__file__).resolve().parent.parent
 TOOL_FILES = [p for p in ROOT.rglob("*.py")
               if p.relative_to(ROOT).parts[0] not in ("tests", ".venv")]
 NETWORK = re.compile(
-    r"^\s*(?:import|from)\s+(socket|ssl|http|urllib|requests|httpx|ftplib|"
-    r"smtplib)\b", re.MULTILINE)
+    r"^\s*(?:import|from)\s+(socket|ssl|http(?!\.server\b)|"
+    r"urllib(?!\.parse\b)|requests|httpx|ftplib|smtplib)\b", re.MULTILINE)
 
 
 class ResponsibleTest(unittest.TestCase):

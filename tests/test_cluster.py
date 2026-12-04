@@ -40,8 +40,62 @@ class MergeRuleTest(unittest.TestCase):
         result = two_waves(("kit", "ip", "sender"), gap=30)
         self.assertEqual(len(result.campaigns), 2)
 
+    def test_short_rotation_with_three_families_merges(self):
+        # Scores 0.72 to 0.74: a real rotation that a 0.75 bar used to split.
+        for gap in (7, 9):
+            with self.subTest(gap=gap):
+                result = two_waves(("kit", "ip", "sender"), gap=gap)
+                self.assertEqual(len(result.campaigns), 1)
+
+
+def reused_upi(silence_days):
+    """A three-domain campaign, plus one domain on the same UPI ID that was
+    active `silence_days` before the campaign began."""
+    records = []
+    start = date(2026, 9, 1)
+    for i in range(3):
+        records.append(Record(f"R{i}", "page", start, start + timedelta(10),
+                              {"domain": f"c{i}.example",
+                               "payee_upi": "pay.1@examplebank"}))
+    old_last = start - timedelta(days=silence_days)
+    records.append(Record("R9", "page", old_last - timedelta(10), old_last,
+                          {"domain": "shop.example",
+                           "payee_upi": "pay.1@examplebank"}))
+    return cluster(Graph.build(records))
+
+
+class RecycledIdentityTest(unittest.TestCase):
+    def test_value_reused_after_long_silence_is_not_a_link(self):
+        result = reused_upi(silence_days=150)
+        self.assertEqual(len(result.campaigns), 1)
+        self.assertEqual(len(result.campaigns[0].domains), 3)
+
+    def test_value_reused_after_short_pause_still_links(self):
+        result = reused_upi(silence_days=60)
+        self.assertEqual(len(result.campaigns[0].domains), 4)
+
 
 class WorldClusterTest(unittest.TestCase):
+    def test_recycled_phone_shop_is_left_out(self):
+        records, key = generate(1)
+        result = cluster(Graph.build(records))
+        assigned = {i.key for i in result.assignment}
+        for shop in key["decoys"]["recycled_phone"]:
+            self.assertNotIn(shop, assigned)
+
+    def test_no_campaign_mixes_owners_or_splits(self):
+        for seed in (1, 2, 3, 4, 5):
+            with self.subTest(seed=seed):
+                records, key = generate(seed)
+                result = cluster(Graph.build(records))
+                seen = {}
+                for campaign in result.campaigns:
+                    owners = {key["labels"][d.key] for d in campaign.domains}
+                    self.assertEqual(len(owners), 1)
+                    owner = owners.pop()
+                    self.assertNotIn(owner, seen)
+                    seen[owner] = campaign.id
+
     def test_hard_rotation_is_reconnected(self):
         records, _ = generate(7, hard_gap=2)
         result = cluster(Graph.build(records))

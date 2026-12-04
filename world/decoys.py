@@ -149,8 +149,9 @@ def earlier_tenant(rng, pool: Pool, kit: str, ip: str, sender: str,
 
 def recycled_phone(rng, pool: Pool, phone: str,
                    later_start: date) -> List[Draft]:
-    """A shop that held a number before a gang got it. The tool does not
-    time-limit identity links, so we expect it to be wrongly linked."""
+    """A shop that held a number before a gang got it. Identity links stop
+    at a long silence (rulebook.IDENTITY_LINK_MAX_GAP_DAYS), so the shop is
+    left out of the campaign and flagged for a human to verify."""
     last = later_start - timedelta(
         days=RECYCLED_PHONE_GAP + rng.randrange(30))
     return [Draft(

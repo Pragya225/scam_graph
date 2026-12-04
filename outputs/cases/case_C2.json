@@ -1,339 +1,1653 @@
 {
  "campaign": "C2",
- "suspected_lure": "reward points claim",
+ "suspected_lure": "traffic e-challan payment",
  "active": {
-  "from": "2026-03-24",
-  "to": "2026-04-05"
+  "from": "2026-09-01",
+  "to": "2026-09-30"
  },
- "confidence": "Higher: every domain is tied in through a shared payment, tracking, phone or channel value.",
+ "confidence": "Medium: some groups are tied only by combined weak signals (weakest score 0.76).",
  "summary": [
   {
-   "text": "This looks like a suspected reward points claim operation.",
+   "text": "This looks like a suspected traffic e-challan payment operation.",
    "record_ids": [
-    "R00029",
-    "R00070",
-    "R00146",
-    "R00156",
-    "R00158",
-    "R00171",
-    "R00195",
-    "R00337"
+    "R00009",
+    "R00023",
+    "R00025",
+    "R00035",
+    "R00056",
+    "R00057",
+    "R00059",
+    "R00064",
+    "R00074",
+    "R00086",
+    "R00088",
+    "R00092",
+    "R00094",
+    "R00103",
+    "R00106",
+    "R00116",
+    "R00118",
+    "R00119",
+    "R00121",
+    "R00123",
+    "R00132",
+    "R00134",
+    "R00180",
+    "R00182",
+    "R00187",
+    "R00191",
+    "R00200",
+    "R00225",
+    "R00243",
+    "R00262",
+    "R00268",
+    "R00271",
+    "R00272",
+    "R00283",
+    "R00293",
+    "R00306",
+    "R00328",
+    "R00329",
+    "R00343"
    ]
   },
   {
    "text": "Text messages carrying links to these websites were seen, so people are likely drawn in by SMS.",
    "record_ids": [
-    "R00029",
-    "R00156",
-    "R00158"
+    "R00035",
+    "R00064",
+    "R00074",
+    "R00086",
+    "R00121",
+    "R00182",
+    "R00187",
+    "R00191",
+    "R00262",
+    "R00268",
+    "R00306",
+    "R00328"
    ]
   },
   {
-   "text": "We found 5 websites that appear to be run together, active from 2026-03-24 to 2026-04-05.",
+   "text": "We found 27 websites that appear to be run together, active from 2026-09-01 to 2026-09-30.",
    "record_ids": [
-    "R00029",
-    "R00070",
-    "R00146",
-    "R00156",
-    "R00158",
-    "R00171",
-    "R00195",
-    "R00337"
+    "R00009",
+    "R00023",
+    "R00025",
+    "R00035",
+    "R00056",
+    "R00057",
+    "R00059",
+    "R00064",
+    "R00074",
+    "R00086",
+    "R00088",
+    "R00092",
+    "R00094",
+    "R00103",
+    "R00106",
+    "R00116",
+    "R00118",
+    "R00119",
+    "R00121",
+    "R00123",
+    "R00132",
+    "R00134",
+    "R00180",
+    "R00182",
+    "R00187",
+    "R00191",
+    "R00200",
+    "R00225",
+    "R00243",
+    "R00262",
+    "R00268",
+    "R00271",
+    "R00272",
+    "R00283",
+    "R00293",
+    "R00306",
+    "R00328",
+    "R00329",
+    "R00343"
    ]
   },
   {
-   "text": "They collect money or contact through 1 UPI ID and 0 phone numbers or channels.",
+   "text": "They collect money or contact through 9 UPI IDs and 9 phone numbers or channels.",
    "record_ids": [
-    "R00070",
-    "R00146",
-    "R00171",
-    "R00195",
-    "R00337"
+    "R00009",
+    "R00023",
+    "R00025",
+    "R00056",
+    "R00057",
+    "R00059",
+    "R00088",
+    "R00092",
+    "R00094",
+    "R00103",
+    "R00106",
+    "R00116",
+    "R00118",
+    "R00119",
+    "R00123",
+    "R00132",
+    "R00134",
+    "R00180",
+    "R00200",
+    "R00225",
+    "R00243",
+    "R00271",
+    "R00272",
+    "R00283",
+    "R00293",
+    "R00329",
+    "R00343"
    ]
   },
   {
-   "text": "Every website is tied in through a shared payment, tracking, phone or channel value.",
+   "text": "New websites appeared in 3 batches, about every 10 days, while some identifiers were carried over.",
    "record_ids": [
-    "R00029",
-    "R00070",
-    "R00146",
-    "R00156",
-    "R00158",
-    "R00171",
-    "R00195",
-    "R00337"
+    "R00009",
+    "R00023",
+    "R00025",
+    "R00035",
+    "R00056",
+    "R00057",
+    "R00059",
+    "R00064",
+    "R00074",
+    "R00086",
+    "R00088",
+    "R00092",
+    "R00094",
+    "R00103",
+    "R00106",
+    "R00116",
+    "R00118",
+    "R00119",
+    "R00121",
+    "R00123",
+    "R00132",
+    "R00134",
+    "R00180",
+    "R00182",
+    "R00187",
+    "R00191",
+    "R00200",
+    "R00225",
+    "R00243",
+    "R00262",
+    "R00268",
+    "R00271",
+    "R00272",
+    "R00283",
+    "R00293",
+    "R00306",
+    "R00328",
+    "R00329",
+    "R00343"
+   ]
+  },
+  {
+   "text": "Treat 9 websites with extra care: they use different identifiers from the rest and are included only because they share IP address, SMS sender ID, phishing kit hash (score 0.76, where 0.70 is needed).",
+   "record_ids": [
+    "R00009",
+    "R00023",
+    "R00025",
+    "R00035",
+    "R00056",
+    "R00057",
+    "R00059",
+    "R00064",
+    "R00074",
+    "R00086",
+    "R00088",
+    "R00092",
+    "R00094",
+    "R00103",
+    "R00106",
+    "R00116",
+    "R00118",
+    "R00119",
+    "R00121",
+    "R00123",
+    "R00132",
+    "R00134",
+    "R00180",
+    "R00182",
+    "R00187",
+    "R00191",
+    "R00200",
+    "R00225",
+    "R00243",
+    "R00262",
+    "R00268",
+    "R00271",
+    "R00272",
+    "R00283",
+    "R00293",
+    "R00306",
+    "R00328",
+    "R00329",
+    "R00343"
    ]
   }
  ],
  "priority_actions": [
   {
-   "text": "Ask the UPI provider to review 1 UPI ID, newest first, starting with pay.51662@examplebank.",
+   "text": "Ask the UPI provider to review 9 UPI IDs, newest first, starting with pay.21795@examplebank.",
    "record_ids": [
-    "R00070",
-    "R00146",
-    "R00171",
-    "R00195",
-    "R00337"
+    "R00088",
+    "R00118",
+    "R00134"
    ]
   },
   {
-   "text": "Ask registrars and hosts to review 5 websites, newest first, starting with rewardclaim-927[.]example.",
+   "text": "Ask registrars and hosts to review 27 websites, newest first, starting with roadfine-577[.]example.",
    "record_ids": [
-    "R00171"
+    "R00056"
    ]
   },
   {
-   "text": "Ask telecom operators and platforms to review 1 number, sender ID or channel, newest first, starting with ZZ-SXMQST.",
+   "text": "Ask telecom operators and platforms to review 10 numbers, sender IDs and channels, newest first, starting with ZZ-SXMQST.",
    "record_ids": [
-    "R00029",
-    "R00156",
-    "R00158"
+    "R00035",
+    "R00064",
+    "R00074",
+    "R00086",
+    "R00121",
+    "R00182",
+    "R00187",
+    "R00191",
+    "R00262",
+    "R00268",
+    "R00306",
+    "R00328"
    ]
   }
  ],
  "counts": {
-  "cert": 5,
-  "domain": 5,
-  "ip": 2,
+  "cert": 25,
+  "domain": 27,
+  "ip": 7,
+  "nameserver": 9,
+  "phone": 9,
   "sender_id": 1,
-  "tracking_id": 1,
-  "upi": 1
+  "tracking_id": 3,
+  "upi": 9
  },
  "indicators": [
   {
    "type": "upi",
-   "value": "pay.51662@examplebank",
+   "value": "pay.16257@examplebank",
+   "confidence": 0.9,
+   "basis": "UPI payee seen on 3 campaign domain(s)",
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-30",
+   "record_ids": [
+    "R00023",
+    "R00025",
+    "R00056"
+   ]
+  },
+  {
+   "type": "upi",
+   "value": "pay.21795@examplebank",
+   "confidence": 0.9,
+   "basis": "UPI payee seen on 3 campaign domain(s)",
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-30",
+   "record_ids": [
+    "R00088",
+    "R00118",
+    "R00134"
+   ]
+  },
+  {
+   "type": "upi",
+   "value": "pay.36267@examplebank",
+   "confidence": 0.9,
+   "basis": "UPI payee seen on 3 campaign domain(s)",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-09",
+   "record_ids": [
+    "R00132",
+    "R00271",
+    "R00283"
+   ]
+  },
+  {
+   "type": "upi",
+   "value": "pay.44770@examplebank",
    "confidence": 0.9,
    "basis": "UPI payee seen on 5 campaign domain(s)",
-   "first_seen": "2026-03-24",
-   "last_seen": "2026-04-05",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-16",
    "record_ids": [
-    "R00070",
-    "R00146",
-    "R00171",
-    "R00195",
-    "R00337"
+    "R00009",
+    "R00059",
+    "R00116",
+    "R00180",
+    "R00293"
+   ]
+  },
+  {
+   "type": "upi",
+   "value": "pay.59219@examplebank",
+   "confidence": 0.9,
+   "basis": "UPI payee seen on 2 campaign domain(s)",
+   "first_seen": "2026-09-08",
+   "last_seen": "2026-09-15",
+   "record_ids": [
+    "R00103",
+    "R00243"
+   ]
+  },
+  {
+   "type": "upi",
+   "value": "pay.6318@examplebank",
+   "confidence": 0.9,
+   "basis": "UPI payee seen on 3 campaign domain(s)",
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-29",
+   "record_ids": [
+    "R00106",
+    "R00200",
+    "R00343"
+   ]
+  },
+  {
+   "type": "upi",
+   "value": "pay.67364@examplebank",
+   "confidence": 0.9,
+   "basis": "UPI payee seen on 2 campaign domain(s)",
+   "first_seen": "2026-09-08",
+   "last_seen": "2026-09-15",
+   "record_ids": [
+    "R00123",
+    "R00272"
+   ]
+  },
+  {
+   "type": "upi",
+   "value": "pay.77843@examplebank",
+   "confidence": 0.9,
+   "basis": "UPI payee seen on 3 campaign domain(s)",
+   "first_seen": "2026-09-09",
+   "last_seen": "2026-09-16",
+   "record_ids": [
+    "R00092",
+    "R00225",
+    "R00329"
+   ]
+  },
+  {
+   "type": "upi",
+   "value": "pay.9985@examplebank",
+   "confidence": 0.9,
+   "basis": "UPI payee seen on 3 campaign domain(s)",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-09",
+   "record_ids": [
+    "R00057",
+    "R00094",
+    "R00119"
+   ]
+  },
+  {
+   "type": "phone",
+   "value": "5080406912",
+   "confidence": 0.85,
+   "basis": "collection phone seen on 1 campaign domain(s)",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-09",
+   "record_ids": [
+    "R00059"
+   ]
+  },
+  {
+   "type": "phone",
+   "value": "5150674789",
+   "confidence": 0.85,
+   "basis": "collection phone seen on 3 campaign domain(s)",
+   "first_seen": "2026-09-08",
+   "last_seen": "2026-09-16",
+   "record_ids": [
+    "R00123",
+    "R00180",
+    "R00272"
+   ]
+  },
+  {
+   "type": "phone",
+   "value": "5336831256",
+   "confidence": 0.85,
+   "basis": "collection phone seen on 3 campaign domain(s)",
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-29",
+   "record_ids": [
+    "R00106",
+    "R00200",
+    "R00343"
+   ]
+  },
+  {
+   "type": "phone",
+   "value": "5590552060",
+   "confidence": 0.85,
+   "basis": "collection phone seen on 3 campaign domain(s)",
+   "first_seen": "2026-09-08",
+   "last_seen": "2026-09-15",
+   "record_ids": [
+    "R00103",
+    "R00243",
+    "R00293"
+   ]
+  },
+  {
+   "type": "phone",
+   "value": "5750754945",
+   "confidence": 0.85,
+   "basis": "collection phone seen on 3 campaign domain(s)",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-09",
+   "record_ids": [
+    "R00132",
+    "R00271",
+    "R00283"
+   ]
+  },
+  {
+   "type": "phone",
+   "value": "5755972606",
+   "confidence": 0.85,
+   "basis": "collection phone seen on 2 campaign domain(s)",
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-29",
+   "record_ids": [
+    "R00023",
+    "R00025"
+   ]
+  },
+  {
+   "type": "phone",
+   "value": "5829475365",
+   "confidence": 0.85,
+   "basis": "collection phone seen on 2 campaign domain(s)",
+   "first_seen": "2026-09-10",
+   "last_seen": "2026-09-16",
+   "record_ids": [
+    "R00225",
+    "R00329"
+   ]
+  },
+  {
+   "type": "phone",
+   "value": "5891933270",
+   "confidence": 0.85,
+   "basis": "collection phone seen on 3 campaign domain(s)",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-09",
+   "record_ids": [
+    "R00057",
+    "R00094",
+    "R00119"
+   ]
+  },
+  {
+   "type": "phone",
+   "value": "5983914371",
+   "confidence": 0.85,
+   "basis": "collection phone seen on 2 campaign domain(s)",
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-30",
+   "record_ids": [
+    "R00088",
+    "R00134"
    ]
   },
   {
    "type": "sender_id",
    "value": "ZZ-SXMQST",
    "confidence": 0.45,
-   "basis": "SMS sender ID seen on 3 campaign domain(s); also seen on 12 domain(s) outside this campaign, so check before blocking",
-   "first_seen": "2026-03-24",
-   "last_seen": "2026-04-05",
+   "basis": "SMS sender ID seen on 12 campaign domain(s); also seen on 3 domain(s) outside this campaign, so check before blocking",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-30",
    "record_ids": [
-    "R00029",
-    "R00156",
-    "R00158"
+    "R00035",
+    "R00064",
+    "R00074",
+    "R00086",
+    "R00121",
+    "R00182",
+    "R00187",
+    "R00191",
+    "R00262",
+    "R00268",
+    "R00306",
+    "R00328"
    ]
   },
   {
    "type": "domain",
-   "value": "rewardclaim-445[.]example",
+   "value": "challanpay-288[.]example",
    "confidence": 0.9,
-   "basis": "shares tracking ID TRK-726440 with 4 other domain(s)",
-   "first_seen": "2026-03-24",
-   "last_seen": "2026-04-05",
+   "basis": "shares tracking ID TRK-147304 with 8 other domain(s)",
+   "first_seen": "2026-09-08",
+   "last_seen": "2026-09-16",
    "record_ids": [
-    "R00146",
-    "R00156"
+    "R00180",
+    "R00262"
    ]
   },
   {
    "type": "domain",
-   "value": "rewardclaim-489[.]example",
-   "confidence": 0.9,
-   "basis": "shares tracking ID TRK-726440 with 4 other domain(s)",
-   "first_seen": "2026-03-24",
-   "last_seen": "2026-04-05",
+   "value": "challanpay-32[.]example",
+   "confidence": 0.757,
+   "basis": "shares tracking ID TRK-924354 with 8 other domain(s); its group is joined by corroborating weak signals (score 0.76)",
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-28",
    "record_ids": [
-    "R00195"
+    "R00343"
    ]
   },
   {
    "type": "domain",
-   "value": "rewardclaim-541[.]example",
-   "confidence": 0.9,
-   "basis": "shares tracking ID TRK-726440 with 4 other domain(s)",
-   "first_seen": "2026-03-24",
-   "last_seen": "2026-04-05",
+   "value": "challanpay-523[.]example",
+   "confidence": 0.757,
+   "basis": "shares tracking ID TRK-924354 with 8 other domain(s); its group is joined by corroborating weak signals (score 0.76)",
+   "first_seen": "2026-09-24",
+   "last_seen": "2026-09-28",
    "record_ids": [
-    "R00029",
-    "R00070"
+    "R00134",
+    "R00187"
    ]
   },
   {
    "type": "domain",
-   "value": "rewardclaim-738[.]example",
-   "confidence": 0.9,
-   "basis": "shares tracking ID TRK-726440 with 4 other domain(s)",
-   "first_seen": "2026-03-24",
-   "last_seen": "2026-04-05",
+   "value": "challanpay-688[.]example",
+   "confidence": 0.757,
+   "basis": "shares tracking ID TRK-924354 with 8 other domain(s); its group is joined by corroborating weak signals (score 0.76)",
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-29",
    "record_ids": [
-    "R00158",
-    "R00337"
+    "R00118"
    ]
   },
   {
    "type": "domain",
-   "value": "rewardclaim-927[.]example",
+   "value": "challanpay-743[.]example",
    "confidence": 0.9,
-   "basis": "shares tracking ID TRK-726440 with 4 other domain(s)",
-   "first_seen": "2026-03-24",
-   "last_seen": "2026-04-05",
+   "basis": "shares tracking ID TRK-147304 with 8 other domain(s)",
+   "first_seen": "2026-09-08",
+   "last_seen": "2026-09-14",
    "record_ids": [
-    "R00171"
+    "R00268",
+    "R00293"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "echallan-480[.]example",
+   "confidence": 0.9,
+   "basis": "shares tracking ID TRK-147304 with 8 other domain(s)",
+   "first_seen": "2026-09-10",
+   "last_seen": "2026-09-16",
+   "record_ids": [
+    "R00225"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "echallan-575[.]example",
+   "confidence": 0.757,
+   "basis": "shares tracking ID TRK-924354 with 8 other domain(s); its group is joined by corroborating weak signals (score 0.76)",
+   "first_seen": "2026-09-23",
+   "last_seen": "2026-09-29",
+   "record_ids": [
+    "R00200"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "echallan-680[.]example",
+   "confidence": 0.9,
+   "basis": "shares tracking ID TRK-147304 with 8 other domain(s)",
+   "first_seen": "2026-09-08",
+   "last_seen": "2026-09-14",
+   "record_ids": [
+    "R00103"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "echallan-785[.]example",
+   "confidence": 0.9,
+   "basis": "shares tracking ID TRK-147304 with 8 other domain(s)",
+   "first_seen": "2026-09-09",
+   "last_seen": "2026-09-15",
+   "record_ids": [
+    "R00272",
+    "R00328"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "echallan-803[.]example",
+   "confidence": 0.757,
+   "basis": "shares tracking ID TRK-924354 with 8 other domain(s); its group is joined by corroborating weak signals (score 0.76)",
+   "first_seen": "2026-09-24",
+   "last_seen": "2026-09-29",
+   "record_ids": [
+    "R00106",
+    "R00182"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "echallan-838[.]example",
+   "confidence": 0.9,
+   "basis": "shares tracking ID TRK-939064 with 8 other domain(s)",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-09",
+   "record_ids": [
+    "R00064",
+    "R00271"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "echallan-882[.]example",
+   "confidence": 0.9,
+   "basis": "shares tracking ID TRK-939064 with 8 other domain(s)",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-09",
+   "record_ids": [
+    "R00059",
+    "R00086"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "echallan-922[.]example",
+   "confidence": 0.757,
+   "basis": "shares tracking ID TRK-924354 with 8 other domain(s); its group is joined by corroborating weak signals (score 0.76)",
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-30",
+   "record_ids": [
+    "R00088",
+    "R00306"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "roadfine-22[.]example",
+   "confidence": 0.757,
+   "basis": "shares tracking ID TRK-924354 with 8 other domain(s); its group is joined by corroborating weak signals (score 0.76)",
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-28",
+   "record_ids": [
+    "R00023",
+    "R00191"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "roadfine-356[.]example",
+   "confidence": 0.9,
+   "basis": "shares tracking ID TRK-147304 with 8 other domain(s)",
+   "first_seen": "2026-09-09",
+   "last_seen": "2026-09-15",
+   "record_ids": [
+    "R00243"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "roadfine-577[.]example",
+   "confidence": 0.757,
+   "basis": "shares tracking ID TRK-924354 with 8 other domain(s); its group is joined by corroborating weak signals (score 0.76)",
+   "first_seen": "2026-09-23",
+   "last_seen": "2026-09-30",
+   "record_ids": [
+    "R00056"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "roadfine-619[.]example",
+   "confidence": 0.757,
+   "basis": "shares tracking ID TRK-924354 with 8 other domain(s); its group is joined by corroborating weak signals (score 0.76)",
+   "first_seen": "2026-09-23",
+   "last_seen": "2026-09-29",
+   "record_ids": [
+    "R00025"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "roadfine-688[.]example",
+   "confidence": 0.9,
+   "basis": "shares tracking ID TRK-939064 with 8 other domain(s)",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-08",
+   "record_ids": [
+    "R00074",
+    "R00116"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "roadfine-794[.]example",
+   "confidence": 0.9,
+   "basis": "shares tracking ID TRK-939064 with 8 other domain(s)",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-08",
+   "record_ids": [
+    "R00132"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "trafficdue-111[.]example",
+   "confidence": 0.9,
+   "basis": "shares tracking ID TRK-939064 with 8 other domain(s)",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-07",
+   "record_ids": [
+    "R00283"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "trafficdue-290[.]example",
+   "confidence": 0.9,
+   "basis": "shares tracking ID TRK-147304 with 8 other domain(s)",
+   "first_seen": "2026-09-08",
+   "last_seen": "2026-09-15",
+   "record_ids": [
+    "R00123"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "trafficdue-427[.]example",
+   "confidence": 0.9,
+   "basis": "shares tracking ID TRK-939064 with 8 other domain(s)",
+   "first_seen": "2026-09-03",
+   "last_seen": "2026-09-08",
+   "record_ids": [
+    "R00057"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "trafficdue-531[.]example",
+   "confidence": 0.9,
+   "basis": "shares tracking ID TRK-939064 with 8 other domain(s)",
+   "first_seen": "2026-09-03",
+   "last_seen": "2026-09-09",
+   "record_ids": [
+    "R00094"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "trafficdue-710[.]example",
+   "confidence": 0.9,
+   "basis": "shares tracking ID TRK-147304 with 8 other domain(s)",
+   "first_seen": "2026-09-10",
+   "last_seen": "2026-09-16",
+   "record_ids": [
+    "R00035",
+    "R00329"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "trafficdue-813[.]example",
+   "confidence": 0.9,
+   "basis": "shares tracking ID TRK-939064 with 8 other domain(s)",
+   "first_seen": "2026-09-03",
+   "last_seen": "2026-09-09",
+   "record_ids": [
+    "R00009"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "trafficdue-851[.]example",
+   "confidence": 0.9,
+   "basis": "shares tracking ID TRK-147304 with 8 other domain(s)",
+   "first_seen": "2026-09-09",
+   "last_seen": "2026-09-14",
+   "record_ids": [
+    "R00092"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "trafficdue-920[.]example",
+   "confidence": 0.9,
+   "basis": "shares tracking ID TRK-939064 with 8 other domain(s)",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-09",
+   "record_ids": [
+    "R00119",
+    "R00121"
    ]
   },
   {
    "type": "ip",
-   "value": "198[.]51[.]100[.]137",
+   "value": "192[.]0[.]2[.]121",
    "confidence": 0.35,
-   "basis": "IP address seen on 1 campaign domain(s)",
-   "first_seen": "2026-03-24",
-   "last_seen": "2026-04-05",
+   "basis": "IP address seen on 3 campaign domain(s)",
+   "first_seen": "2026-09-09",
+   "last_seen": "2026-09-15",
    "record_ids": [
-    "R00195"
+    "R00092",
+    "R00243",
+    "R00272"
    ]
   },
   {
    "type": "ip",
-   "value": "203[.]0[.]113[.]195",
+   "value": "192[.]0[.]2[.]65",
    "confidence": 0.35,
-   "basis": "IP address seen on 1 campaign domain(s)",
-   "first_seen": "2026-03-24",
-   "last_seen": "2026-04-05",
+   "basis": "IP address seen on 3 campaign domain(s)",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-09",
    "record_ids": [
-    "R00171"
+    "R00009",
+    "R00057",
+    "R00132"
+   ]
+  },
+  {
+   "type": "ip",
+   "value": "198[.]51[.]100[.]207",
+   "confidence": 0.35,
+   "basis": "IP address seen on 3 campaign domain(s)",
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-30",
+   "record_ids": [
+    "R00056",
+    "R00134",
+    "R00343"
+   ]
+  },
+  {
+   "type": "ip",
+   "value": "198[.]51[.]100[.]230",
+   "confidence": 0.35,
+   "basis": "IP address seen on 3 campaign domain(s)",
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-29",
+   "record_ids": [
+    "R00025",
+    "R00118",
+    "R00200"
+   ]
+  },
+  {
+   "type": "ip",
+   "value": "198[.]51[.]100[.]254",
+   "confidence": 0.35,
+   "basis": "IP address seen on 6 campaign domain(s)",
+   "first_seen": "2026-09-08",
+   "last_seen": "2026-09-30",
+   "record_ids": [
+    "R00023",
+    "R00088",
+    "R00103",
+    "R00106",
+    "R00123",
+    "R00225"
+   ]
+  },
+  {
+   "type": "ip",
+   "value": "198[.]51[.]100[.]8",
+   "confidence": 0.35,
+   "basis": "IP address seen on 3 campaign domain(s)",
+   "first_seen": "2026-09-08",
+   "last_seen": "2026-09-16",
+   "record_ids": [
+    "R00180",
+    "R00293",
+    "R00329"
+   ]
+  },
+  {
+   "type": "ip",
+   "value": "203[.]0[.]113[.]75",
+   "confidence": 0.35,
+   "basis": "IP address seen on 3 campaign domain(s)",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-09",
+   "record_ids": [
+    "R00094",
+    "R00116",
+    "R00283"
+   ]
+  },
+  {
+   "type": "nameserver",
+   "value": "ns1[.]dns-598b[.]example",
+   "confidence": 0.15,
+   "basis": "nameserver seen on 3 campaign domain(s)",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-09",
+   "record_ids": [
+    "R00059",
+    "R00119",
+    "R00271"
+   ]
+  },
+  {
+   "type": "nameserver",
+   "value": "ns2[.]dns-20c8[.]example",
+   "confidence": 0.15,
+   "basis": "nameserver seen on 2 campaign domain(s)",
+   "first_seen": "2026-09-08",
+   "last_seen": "2026-09-16",
+   "record_ids": [
+    "R00123",
+    "R00225"
+   ]
+  },
+  {
+   "type": "nameserver",
+   "value": "ns3[.]dns-80d1[.]example",
+   "confidence": 0.15,
+   "basis": "nameserver seen on 3 campaign domain(s)",
+   "first_seen": "2026-09-08",
+   "last_seen": "2026-09-16",
+   "record_ids": [
+    "R00180",
+    "R00293",
+    "R00329"
+   ]
+  },
+  {
+   "type": "nameserver",
+   "value": "ns4[.]dns-cc5f[.]example",
+   "confidence": 0.15,
+   "basis": "nameserver seen on 3 campaign domain(s)",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-09",
+   "record_ids": [
+    "R00094",
+    "R00116",
+    "R00283"
+   ]
+  },
+  {
+   "type": "nameserver",
+   "value": "ns5[.]dns-a787[.]example",
+   "confidence": 0.15,
+   "basis": "nameserver seen on 3 campaign domain(s)",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-09",
+   "record_ids": [
+    "R00009",
+    "R00057",
+    "R00132"
+   ]
+  },
+  {
+   "type": "nameserver",
+   "value": "ns6[.]dns-dc90[.]example",
+   "confidence": 0.15,
+   "basis": "nameserver seen on 2 campaign domain(s)",
+   "first_seen": "2026-09-09",
+   "last_seen": "2026-09-15",
+   "record_ids": [
+    "R00092",
+    "R00272"
+   ]
+  },
+  {
+   "type": "nameserver",
+   "value": "ns7[.]dns-b81d[.]example",
+   "confidence": 0.15,
+   "basis": "nameserver seen on 2 campaign domain(s)",
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-30",
+   "record_ids": [
+    "R00023",
+    "R00088"
+   ]
+  },
+  {
+   "type": "nameserver",
+   "value": "ns7[.]dns-cb9a[.]example",
+   "confidence": 0.15,
+   "basis": "nameserver seen on 3 campaign domain(s)",
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-30",
+   "record_ids": [
+    "R00056",
+    "R00134",
+    "R00343"
+   ]
+  },
+  {
+   "type": "nameserver",
+   "value": "ns8[.]dns-741a[.]example",
+   "confidence": 0.15,
+   "basis": "nameserver seen on 3 campaign domain(s)",
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-29",
+   "record_ids": [
+    "R00025",
+    "R00118",
+    "R00200"
    ]
   },
   {
    "type": "tracking_id",
-   "value": "TRK-726440",
+   "value": "TRK-147304",
    "confidence": 0.9,
-   "basis": "tracking ID seen on 5 campaign domain(s)",
-   "first_seen": "2026-03-24",
-   "last_seen": "2026-04-05",
+   "basis": "tracking ID seen on 9 campaign domain(s)",
+   "first_seen": "2026-09-08",
+   "last_seen": "2026-09-16",
    "record_ids": [
-    "R00070",
-    "R00146",
-    "R00171",
-    "R00195",
-    "R00337"
+    "R00092",
+    "R00103",
+    "R00123",
+    "R00180",
+    "R00225",
+    "R00243",
+    "R00272",
+    "R00293",
+    "R00329"
+   ]
+  },
+  {
+   "type": "tracking_id",
+   "value": "TRK-924354",
+   "confidence": 0.9,
+   "basis": "tracking ID seen on 9 campaign domain(s)",
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-30",
+   "record_ids": [
+    "R00023",
+    "R00025",
+    "R00056",
+    "R00088",
+    "R00106",
+    "R00118",
+    "R00134",
+    "R00200",
+    "R00343"
+   ]
+  },
+  {
+   "type": "tracking_id",
+   "value": "TRK-939064",
+   "confidence": 0.9,
+   "basis": "tracking ID seen on 9 campaign domain(s)",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-09",
+   "record_ids": [
+    "R00009",
+    "R00057",
+    "R00059",
+    "R00094",
+    "R00116",
+    "R00119",
+    "R00132",
+    "R00271",
+    "R00283"
    ]
   },
   {
    "type": "cert",
-   "value": "crt5fd31ba919e1b968",
+   "value": "crt061fea83537c7fec",
    "confidence": 0.8,
    "basis": "TLS certificate seen on 1 campaign domain(s)",
-   "first_seen": "2026-03-24",
-   "last_seen": "2026-04-05",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-09",
    "record_ids": [
-    "R00171"
+    "R00271"
    ]
   },
   {
    "type": "cert",
-   "value": "crt7a74587d0dc74225",
+   "value": "crt0a3b48c2fdc97941",
    "confidence": 0.8,
    "basis": "TLS certificate seen on 1 campaign domain(s)",
-   "first_seen": "2026-03-24",
-   "last_seen": "2026-04-05",
+   "first_seen": "2026-09-08",
+   "last_seen": "2026-09-15",
    "record_ids": [
-    "R00070"
+    "R00123"
    ]
   },
   {
    "type": "cert",
-   "value": "crtb42516e99f40edbd",
+   "value": "crt0dd8bdce13f10134",
    "confidence": 0.8,
    "basis": "TLS certificate seen on 1 campaign domain(s)",
-   "first_seen": "2026-03-24",
-   "last_seen": "2026-04-05",
+   "first_seen": "2026-09-10",
+   "last_seen": "2026-09-16",
    "record_ids": [
-    "R00146"
+    "R00225"
    ]
   },
   {
    "type": "cert",
-   "value": "crtb686ef8d98e23ae9",
+   "value": "crt55c06d71627ce31c",
    "confidence": 0.8,
    "basis": "TLS certificate seen on 1 campaign domain(s)",
-   "first_seen": "2026-03-24",
-   "last_seen": "2026-04-05",
+   "first_seen": "2026-09-24",
+   "last_seen": "2026-09-29",
    "record_ids": [
-    "R00337"
+    "R00106"
    ]
   },
   {
    "type": "cert",
-   "value": "crtc79c80943d99d143",
+   "value": "crt55e41a46affa3448",
    "confidence": 0.8,
    "basis": "TLS certificate seen on 1 campaign domain(s)",
-   "first_seen": "2026-03-24",
-   "last_seen": "2026-04-05",
+   "first_seen": "2026-09-09",
+   "last_seen": "2026-09-15",
    "record_ids": [
-    "R00195"
+    "R00243"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crt5fa30f6c5c737aa7",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-30",
+   "record_ids": [
+    "R00088"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crt60cf2cd1be069039",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-09-03",
+   "last_seen": "2026-09-08",
+   "record_ids": [
+    "R00057"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crt7278a8c03ab43841",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-09-09",
+   "last_seen": "2026-09-14",
+   "record_ids": [
+    "R00092"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crt85f162c3e9fc3f34",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-09-10",
+   "last_seen": "2026-09-16",
+   "record_ids": [
+    "R00329"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crt93be811a5433d76c",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-28",
+   "record_ids": [
+    "R00343"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crta141e4ce0828a291",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-07",
+   "record_ids": [
+    "R00283"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crta2e8febc2141f87a",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-09-03",
+   "last_seen": "2026-09-09",
+   "record_ids": [
+    "R00009"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crtb09e44246fab954c",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-09-08",
+   "last_seen": "2026-09-14",
+   "record_ids": [
+    "R00103"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crtb81e937887d4486d",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-09-09",
+   "last_seen": "2026-09-15",
+   "record_ids": [
+    "R00272"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crtbface3fb4d4058b4",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-09-08",
+   "last_seen": "2026-09-16",
+   "record_ids": [
+    "R00180"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crtc96c5400c41c842e",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-09",
+   "record_ids": [
+    "R00119"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crtcad78625e48e544e",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-09",
+   "record_ids": [
+    "R00059"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crtcd3025ec944380ec",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-28",
+   "record_ids": [
+    "R00023"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crtcf34e0956bca3db4",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-09-03",
+   "last_seen": "2026-09-09",
+   "record_ids": [
+    "R00094"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crtd13836822265d0bf",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-08",
+   "record_ids": [
+    "R00132"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crtd2246470384f3c50",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-09-08",
+   "last_seen": "2026-09-14",
+   "record_ids": [
+    "R00293"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crtec622410ccd4427c",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-09-23",
+   "last_seen": "2026-09-30",
+   "record_ids": [
+    "R00056"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crteca887715bd1bd6d",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-09-01",
+   "last_seen": "2026-09-08",
+   "record_ids": [
+    "R00116"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crtf0d9a482bdc03103",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-09-23",
+   "last_seen": "2026-09-29",
+   "record_ids": [
+    "R00200"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crtf78157d8dc8f3450",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-09-22",
+   "last_seen": "2026-09-29",
+   "record_ids": [
+    "R00118"
    ]
   }
  ],
  "timeline": [
   {
    "batch": 1,
-   "from": "2026-03-24",
-   "to": "2026-04-05",
+   "from": "2026-09-01",
+   "to": "2026-09-09",
    "websites": [
-    "rewardclaim-445[.]example",
-    "rewardclaim-489[.]example",
-    "rewardclaim-541[.]example",
-    "rewardclaim-738[.]example",
-    "rewardclaim-927[.]example"
+    "echallan-838[.]example",
+    "echallan-882[.]example",
+    "roadfine-688[.]example",
+    "roadfine-794[.]example",
+    "trafficdue-111[.]example",
+    "trafficdue-427[.]example",
+    "trafficdue-531[.]example",
+    "trafficdue-813[.]example",
+    "trafficdue-920[.]example"
    ],
    "new_identifiers": [
-    "TRK-726440",
-    "pay.51662@examplebank"
+    "5080406912",
+    "5750754945",
+    "5891933270",
+    "TRK-939064",
+    "pay.36267@examplebank",
+    "pay.44770@examplebank",
+    "pay.9985@examplebank"
    ],
    "carried_over": [],
    "record_ids": [
-    "R00029",
-    "R00070",
-    "R00146",
-    "R00156",
-    "R00158",
-    "R00171",
-    "R00195",
-    "R00337"
+    "R00009",
+    "R00057",
+    "R00059",
+    "R00064",
+    "R00074",
+    "R00086",
+    "R00094",
+    "R00116",
+    "R00119",
+    "R00121",
+    "R00132",
+    "R00271",
+    "R00283"
+   ]
+  },
+  {
+   "batch": 2,
+   "from": "2026-09-08",
+   "to": "2026-09-16",
+   "websites": [
+    "challanpay-288[.]example",
+    "challanpay-743[.]example",
+    "echallan-480[.]example",
+    "echallan-680[.]example",
+    "echallan-785[.]example",
+    "roadfine-356[.]example",
+    "trafficdue-290[.]example",
+    "trafficdue-710[.]example",
+    "trafficdue-851[.]example"
+   ],
+   "new_identifiers": [
+    "5150674789",
+    "5590552060",
+    "5829475365",
+    "TRK-147304",
+    "pay.59219@examplebank",
+    "pay.67364@examplebank",
+    "pay.77843@examplebank"
+   ],
+   "carried_over": [
+    "pay.44770@examplebank"
+   ],
+   "record_ids": [
+    "R00035",
+    "R00092",
+    "R00103",
+    "R00123",
+    "R00180",
+    "R00225",
+    "R00243",
+    "R00262",
+    "R00268",
+    "R00272",
+    "R00293",
+    "R00328",
+    "R00329"
+   ]
+  },
+  {
+   "batch": 3,
+   "from": "2026-09-22",
+   "to": "2026-09-30",
+   "websites": [
+    "challanpay-32[.]example",
+    "challanpay-523[.]example",
+    "challanpay-688[.]example",
+    "echallan-575[.]example",
+    "echallan-803[.]example",
+    "echallan-922[.]example",
+    "roadfine-22[.]example",
+    "roadfine-577[.]example",
+    "roadfine-619[.]example"
+   ],
+   "new_identifiers": [
+    "5336831256",
+    "5755972606",
+    "5983914371",
+    "TRK-924354",
+    "pay.16257@examplebank",
+    "pay.21795@examplebank",
+    "pay.6318@examplebank"
+   ],
+   "carried_over": [],
+   "record_ids": [
+    "R00023",
+    "R00025",
+    "R00056",
+    "R00088",
+    "R00106",
+    "R00118",
+    "R00134",
+    "R00182",
+    "R00187",
+    "R00191",
+    "R00200",
+    "R00306",
+    "R00343"
    ]
   }
  ],
- "corroborated_links": [],
+ "corroborated_links": [
+  {
+   "score": 0.757,
+   "gap_days": 6,
+   "step": "merge",
+   "record_ids": [
+    "R00009",
+    "R00023",
+    "R00025",
+    "R00035",
+    "R00056",
+    "R00057",
+    "R00059",
+    "R00064",
+    "R00074",
+    "R00086",
+    "R00088",
+    "R00092",
+    "R00094",
+    "R00103",
+    "R00106",
+    "R00116",
+    "R00118",
+    "R00119",
+    "R00121",
+    "R00123",
+    "R00132",
+    "R00134",
+    "R00180",
+    "R00182",
+    "R00187",
+    "R00191",
+    "R00200",
+    "R00225",
+    "R00243",
+    "R00262",
+    "R00268",
+    "R00271",
+    "R00272",
+    "R00283",
+    "R00293",
+    "R00306",
+    "R00328",
+    "R00329",
+    "R00343"
+   ],
+   "signals": [
+    {
+     "relation": "IP address",
+     "value": "198[.]51[.]100[.]254",
+     "strength": 0.228
+    },
+    {
+     "relation": "phishing kit hash",
+     "value": "kit83d2b2e0552c8966",
+     "strength": 0.481
+    },
+    {
+     "relation": "SMS sender ID",
+     "value": "ZZ-SXMQST",
+     "strength": 0.394
+    }
+   ]
+  }
+ ],
  "actions_by_actor": [
   {
    "actor": "Banks and UPI providers",
    "request": "Review these payee IDs and consider holding them pending checks.",
    "values": [
-    "pay.51662@examplebank"
+    "pay.21795@examplebank",
+    "pay.16257@examplebank",
+    "pay.6318@examplebank",
+    "pay.77843@examplebank",
+    "pay.44770@examplebank",
+    "pay.67364@examplebank",
+    "pay.59219@examplebank",
+    "pay.9985@examplebank",
+    "pay.36267@examplebank"
    ]
   },
   {
    "actor": "Domain registrars and hosting providers",
    "request": "Review these sites and servers for suspension; preserve logs.",
    "values": [
-    "rewardclaim-927[.]example",
-    "rewardclaim-738[.]example",
-    "rewardclaim-541[.]example",
-    "rewardclaim-489[.]example",
-    "rewardclaim-445[.]example",
-    "203[.]0[.]113[.]195",
-    "198[.]51[.]100[.]137"
+    "roadfine-577[.]example",
+    "echallan-922[.]example",
+    "roadfine-619[.]example",
+    "echallan-803[.]example",
+    "echallan-575[.]example",
+    "challanpay-688[.]example",
+    "roadfine-22[.]example",
+    "challanpay-523[.]example",
+    "challanpay-32[.]example",
+    "trafficdue-710[.]example",
+    "echallan-480[.]example",
+    "challanpay-288[.]example",
+    "trafficdue-290[.]example",
+    "roadfine-356[.]example",
+    "echallan-785[.]example",
+    "trafficdue-851[.]example",
+    "echallan-680[.]example",
+    "challanpay-743[.]example",
+    "trafficdue-920[.]example",
+    "trafficdue-813[.]example",
+    "trafficdue-531[.]example",
+    "echallan-882[.]example",
+    "echallan-838[.]example",
+    "trafficdue-427[.]example",
+    "roadfine-794[.]example",
+    "roadfine-688[.]example",
+    "trafficdue-111[.]example",
+    "198[.]51[.]100[.]254",
+    "198[.]51[.]100[.]207",
+    "198[.]51[.]100[.]230",
+    "198[.]51[.]100[.]8",
+    "192[.]0[.]2[.]121",
+    "203[.]0[.]113[.]75",
+    "192[.]0[.]2[.]65",
+    "ns7[.]dns-cb9a[.]example",
+    "ns7[.]dns-b81d[.]example",
+    "ns8[.]dns-741a[.]example",
+    "ns3[.]dns-80d1[.]example",
+    "ns2[.]dns-20c8[.]example",
+    "ns6[.]dns-dc90[.]example",
+    "ns5[.]dns-a787[.]example",
+    "ns4[.]dns-cc5f[.]example",
+    "ns1[.]dns-598b[.]example"
    ]
   },
   {
    "actor": "Telecom operators and messaging platforms",
    "request": "Review these numbers, sender IDs and channels.",
    "values": [
+    "5983914371",
+    "5755972606",
+    "5336831256",
+    "5829475365",
+    "5150674789",
+    "5590552060",
+    "5891933270",
+    "5750754945",
+    "5080406912",
     "ZZ-SXMQST"
    ]
   },
@@ -352,11 +1666,11 @@
   },
   {
    "what": "phishing kit hash kit83d2b2e0552c8966",
-   "why": "also seen on 26 domain(s) outside this campaign; not enough alone to merge them"
+   "why": "also seen on 5 domain(s) outside this campaign; not enough alone to merge them"
   },
   {
-   "what": "group of 27 domain(s) including challanpay-288[.]example",
-   "why": "shares phishing kit hash, SMS sender ID but scores 0.04, below the 0.75 merge threshold (time gap 149 days)"
+   "what": "group of 5 domain(s) including rewardclaim-445[.]example",
+   "why": "shares phishing kit hash, SMS sender ID but scores 0.04, below the 0.7 merge threshold (time gap 149 days)"
   }
  ],
  "limitations": [

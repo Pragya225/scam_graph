@@ -108,6 +108,34 @@ def _stale_domains(graph, campaign, merges):
                         "before acting."})
     return stale, warnings
 
+def _recycled_outsiders(graph, clustering, campaign):
+    """Unassigned domains that share an identity value with the campaign but
+    only after a long silence. Clustering leaves them out; we still tell
+    the analyst why."""
+    members = set(campaign.domains)
+    warnings = []
+    for value in campaign.indicators:
+        if (value.type == "domain"
+                or RULE_BY_TYPE[value.type].family != rulebook.SEED_FAMILY):
+            continue
+        holders = graph.neighbours(value)
+        mine = [e for d, e in holders if d in members]
+        for domain, edge in holders:
+            if domain in members or domain in clustering.assignment:
+                continue
+            gap = min(gap_days(edge.first_seen, edge.last_seen,
+                               m.first_seen, m.last_seen) for m in mine)
+            if gap <= rulebook.REUSE_GAP_WARNING_DAYS:
+                continue
+            warnings.append({
+                "domain": domain, "value": value, "gap_days": gap,
+                "record_ids": edge.evidence(),
+                "text": f"{defang(domain)} shares a "
+                        f"{RULE_BY_TYPE[value.type].label} with this cluster, "
+                        f"but only after {gap} days of silence. It may have "
+                        "been reassigned, so it is left out; verify before "
+                        "acting."})
+    return warnings
 
 def _lure(graph, domains, records):
     wanted = set(domains)
@@ -258,6 +286,7 @@ def profile_campaign(graph: Graph, clustering: Clustering,
     merges = [m for m in clustering.merges
               if members.issuperset(m.domains_a + m.domains_b)]
     stale, warnings = _stale_domains(graph, campaign, merges)
+    warnings += _recycled_outsiders(graph, clustering, campaign)
     domains = [d for d in campaign.domains if d not in stale]
     strengths = _domain_strengths(graph, domains, merges)
 
