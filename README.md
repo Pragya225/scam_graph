@@ -254,6 +254,23 @@ interactive graph; click a node or line for its reason and evidence), **Campaign
 example scenarios as buttons). It runs on localhost only and loads nothing from
 the internet.
 
+## Application Preview
+### Part A — Pivot overview: campaign graph from a seed
+<img width="1692" height="768" alt="image" src="https://github.com/user-attachments/assets/2341fd92-b58b-41db-8d06-cd20127f8853" />
+
+### Part A — Pivot evidence: why this site is linked
+<img width="1917" height="867" alt="image" src="https://github.com/user-attachments/assets/032d6069-6b30-4377-82b4-fa00b1fa38c0" />
+
+### Part B — Campaign discovery and evaluation scores
+<img width="1912" height="862" alt="image" src="https://github.com/user-attachments/assets/0b5868ed-ec2a-42fb-9d33-9ac5cb227412" />
+
+### Part C — Evidence-backed case file and recommended actions
+<img width="1832" height="867" alt="image" src="https://github.com/user-attachments/assets/77a279be-a6d5-444e-9132-8bee5167d3a0" />
+
+### Part D — Business verification: source records and consistency checks
+<img width="1876" height="867" alt="image" src="https://github.com/user-attachments/assets/00169be8-9096-49fa-9aa0-b0bbbfec3038" />
+
+
 ## Responsible by design
 
 - **Infrastructure and businesses only.** No names, locations or profiles of
