@@ -6,6 +6,7 @@
     python cli.py campaigns           # Part B: suspected campaigns
     python cli.py eval                # Part B: B-cubed F1 against the key
     python cli.py case [<seed>]       # Part C: case file (PDF + JSON)
+    python cli.py serve [--port N]    # graph explorer in the browser
 """
 import argparse
 import json
@@ -90,6 +91,11 @@ def cmd_case(args):
         print(path)
 
 
+def cmd_serve(args):
+    from server import serve
+    serve(args.world, port=args.port)
+
+
 def cmd_all(args):
     cmd_world(args)
     cmd_campaigns(args)
@@ -129,6 +135,10 @@ def build_parser():
     s.add_argument("seed", nargs="?", help="only the campaign of this seed")
     s.add_argument("--out", default="outputs/cases")
     s.set_defaults(func=cmd_case)
+
+    s = sub.add_parser("serve", help="graph explorer (browser)")
+    s.add_argument("--port", type=int, default=8000)
+    s.set_defaults(func=cmd_serve)
     return p
 
 
