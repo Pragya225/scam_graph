@@ -1,0 +1,369 @@
+{
+ "campaign": "C2",
+ "suspected_lure": "reward points claim",
+ "active": {
+  "from": "2026-03-24",
+  "to": "2026-04-05"
+ },
+ "confidence": "Higher: every domain is tied in through a shared payment, tracking, phone or channel value.",
+ "summary": [
+  {
+   "text": "This looks like a suspected reward points claim operation.",
+   "record_ids": [
+    "R00029",
+    "R00070",
+    "R00146",
+    "R00156",
+    "R00158",
+    "R00171",
+    "R00195",
+    "R00337"
+   ]
+  },
+  {
+   "text": "Text messages carrying links to these websites were seen, so people are likely drawn in by SMS.",
+   "record_ids": [
+    "R00029",
+    "R00156",
+    "R00158"
+   ]
+  },
+  {
+   "text": "We found 5 websites that appear to be run together, active from 2026-03-24 to 2026-04-05.",
+   "record_ids": [
+    "R00029",
+    "R00070",
+    "R00146",
+    "R00156",
+    "R00158",
+    "R00171",
+    "R00195",
+    "R00337"
+   ]
+  },
+  {
+   "text": "They collect money or contact through 1 UPI ID and 0 phone numbers or channels.",
+   "record_ids": [
+    "R00070",
+    "R00146",
+    "R00171",
+    "R00195",
+    "R00337"
+   ]
+  },
+  {
+   "text": "Every website is tied in through a shared payment, tracking, phone or channel value.",
+   "record_ids": [
+    "R00029",
+    "R00070",
+    "R00146",
+    "R00156",
+    "R00158",
+    "R00171",
+    "R00195",
+    "R00337"
+   ]
+  }
+ ],
+ "priority_actions": [
+  {
+   "text": "Ask the UPI provider to review 1 UPI ID, newest first, starting with pay.51662@examplebank.",
+   "record_ids": [
+    "R00070",
+    "R00146",
+    "R00171",
+    "R00195",
+    "R00337"
+   ]
+  },
+  {
+   "text": "Ask registrars and hosts to review 5 websites, newest first, starting with rewardclaim-927[.]example.",
+   "record_ids": [
+    "R00171"
+   ]
+  },
+  {
+   "text": "Ask telecom operators and platforms to review 1 number, sender ID or channel, newest first, starting with ZZ-SXMQST.",
+   "record_ids": [
+    "R00029",
+    "R00156",
+    "R00158"
+   ]
+  }
+ ],
+ "counts": {
+  "cert": 5,
+  "domain": 5,
+  "ip": 2,
+  "sender_id": 1,
+  "tracking_id": 1,
+  "upi": 1
+ },
+ "indicators": [
+  {
+   "type": "upi",
+   "value": "pay.51662@examplebank",
+   "confidence": 0.9,
+   "basis": "UPI payee seen on 5 campaign domain(s)",
+   "first_seen": "2026-03-24",
+   "last_seen": "2026-04-05",
+   "record_ids": [
+    "R00070",
+    "R00146",
+    "R00171",
+    "R00195",
+    "R00337"
+   ]
+  },
+  {
+   "type": "sender_id",
+   "value": "ZZ-SXMQST",
+   "confidence": 0.45,
+   "basis": "SMS sender ID seen on 3 campaign domain(s); also seen on 12 domain(s) outside this campaign, so check before blocking",
+   "first_seen": "2026-03-24",
+   "last_seen": "2026-04-05",
+   "record_ids": [
+    "R00029",
+    "R00156",
+    "R00158"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "rewardclaim-445[.]example",
+   "confidence": 0.9,
+   "basis": "shares tracking ID TRK-726440 with 4 other domain(s)",
+   "first_seen": "2026-03-24",
+   "last_seen": "2026-04-05",
+   "record_ids": [
+    "R00146",
+    "R00156"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "rewardclaim-489[.]example",
+   "confidence": 0.9,
+   "basis": "shares tracking ID TRK-726440 with 4 other domain(s)",
+   "first_seen": "2026-03-24",
+   "last_seen": "2026-04-05",
+   "record_ids": [
+    "R00195"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "rewardclaim-541[.]example",
+   "confidence": 0.9,
+   "basis": "shares tracking ID TRK-726440 with 4 other domain(s)",
+   "first_seen": "2026-03-24",
+   "last_seen": "2026-04-05",
+   "record_ids": [
+    "R00029",
+    "R00070"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "rewardclaim-738[.]example",
+   "confidence": 0.9,
+   "basis": "shares tracking ID TRK-726440 with 4 other domain(s)",
+   "first_seen": "2026-03-24",
+   "last_seen": "2026-04-05",
+   "record_ids": [
+    "R00158",
+    "R00337"
+   ]
+  },
+  {
+   "type": "domain",
+   "value": "rewardclaim-927[.]example",
+   "confidence": 0.9,
+   "basis": "shares tracking ID TRK-726440 with 4 other domain(s)",
+   "first_seen": "2026-03-24",
+   "last_seen": "2026-04-05",
+   "record_ids": [
+    "R00171"
+   ]
+  },
+  {
+   "type": "ip",
+   "value": "198[.]51[.]100[.]137",
+   "confidence": 0.35,
+   "basis": "IP address seen on 1 campaign domain(s)",
+   "first_seen": "2026-03-24",
+   "last_seen": "2026-04-05",
+   "record_ids": [
+    "R00195"
+   ]
+  },
+  {
+   "type": "ip",
+   "value": "203[.]0[.]113[.]195",
+   "confidence": 0.35,
+   "basis": "IP address seen on 1 campaign domain(s)",
+   "first_seen": "2026-03-24",
+   "last_seen": "2026-04-05",
+   "record_ids": [
+    "R00171"
+   ]
+  },
+  {
+   "type": "tracking_id",
+   "value": "TRK-726440",
+   "confidence": 0.9,
+   "basis": "tracking ID seen on 5 campaign domain(s)",
+   "first_seen": "2026-03-24",
+   "last_seen": "2026-04-05",
+   "record_ids": [
+    "R00070",
+    "R00146",
+    "R00171",
+    "R00195",
+    "R00337"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crt5fd31ba919e1b968",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-03-24",
+   "last_seen": "2026-04-05",
+   "record_ids": [
+    "R00171"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crt7a74587d0dc74225",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-03-24",
+   "last_seen": "2026-04-05",
+   "record_ids": [
+    "R00070"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crtb42516e99f40edbd",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-03-24",
+   "last_seen": "2026-04-05",
+   "record_ids": [
+    "R00146"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crtb686ef8d98e23ae9",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-03-24",
+   "last_seen": "2026-04-05",
+   "record_ids": [
+    "R00337"
+   ]
+  },
+  {
+   "type": "cert",
+   "value": "crtc79c80943d99d143",
+   "confidence": 0.8,
+   "basis": "TLS certificate seen on 1 campaign domain(s)",
+   "first_seen": "2026-03-24",
+   "last_seen": "2026-04-05",
+   "record_ids": [
+    "R00195"
+   ]
+  }
+ ],
+ "timeline": [
+  {
+   "batch": 1,
+   "from": "2026-03-24",
+   "to": "2026-04-05",
+   "websites": [
+    "rewardclaim-445[.]example",
+    "rewardclaim-489[.]example",
+    "rewardclaim-541[.]example",
+    "rewardclaim-738[.]example",
+    "rewardclaim-927[.]example"
+   ],
+   "new_identifiers": [
+    "TRK-726440",
+    "pay.51662@examplebank"
+   ],
+   "carried_over": [],
+   "record_ids": [
+    "R00029",
+    "R00070",
+    "R00146",
+    "R00156",
+    "R00158",
+    "R00171",
+    "R00195",
+    "R00337"
+   ]
+  }
+ ],
+ "corroborated_links": [],
+ "actions_by_actor": [
+  {
+   "actor": "Banks and UPI providers",
+   "request": "Review these payee IDs and consider holding them pending checks.",
+   "values": [
+    "pay.51662@examplebank"
+   ]
+  },
+  {
+   "actor": "Domain registrars and hosting providers",
+   "request": "Review these sites and servers for suspension; preserve logs.",
+   "values": [
+    "rewardclaim-927[.]example",
+    "rewardclaim-738[.]example",
+    "rewardclaim-541[.]example",
+    "rewardclaim-489[.]example",
+    "rewardclaim-445[.]example",
+    "203[.]0[.]113[.]195",
+    "198[.]51[.]100[.]137"
+   ]
+  },
+  {
+   "actor": "Telecom operators and messaging platforms",
+   "request": "Review these numbers, sender IDs and channels.",
+   "values": [
+    "ZZ-SXMQST"
+   ]
+  },
+  {
+   "actor": "Cyber police",
+   "request": "Register the complaint with this whole pack and send preservation requests to the parties above.",
+   "values": []
+  }
+ ],
+ "verify_before_acting": [],
+ "set_aside": [],
+ "not_included": [
+  {
+   "what": "IP address 192[.]0[.]2[.]138",
+   "why": "also seen on 3 domain(s) outside this campaign; not enough alone to merge them"
+  },
+  {
+   "what": "phishing kit hash kit83d2b2e0552c8966",
+   "why": "also seen on 26 domain(s) outside this campaign; not enough alone to merge them"
+  },
+  {
+   "what": "group of 27 domain(s) including challanpay-288[.]example",
+   "why": "shares phishing kit hash, SMS sender ID but scores 0.04, below the 0.75 merge threshold (time gap 149 days)"
+  }
+ ],
+ "limitations": [
+  "This pack lists suspected infrastructure. It does not prove common ownership or wrongdoing, and it identifies no person.",
+  "Confidence values are configured rule strengths, not measured probabilities.",
+  "All data here belongs to a fictional, generated world.",
+  "A reused phone number or payment ID can join unrelated sites. Long gaps are flagged, but short ones cannot be detected.",
+  "A campaign that changes its identifiers after a long pause may appear as two campaigns."
+ ]
+}
